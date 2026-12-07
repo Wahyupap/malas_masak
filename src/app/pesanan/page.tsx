@@ -17,8 +17,7 @@ export default function PesananPage() {
   const [kokiStage, setKokiStage] = useState<number>(2);
 
   // Inline dummy photo for Chef Gwen
-  const imgGwen =
-    "https://lh3.googleusercontent.com/aida/ALJJyrC0713OfeiO2n4JdJb0yiiCQq2YzpQSu4-uB456MgEVEGus_bpTnfyp0dUHLVLoGAZI7N93aB7O2OmQZJOvpkAU2785AWnGKa5fQVoU639bbLstufabWFDiU3yeGdnyvx0OJrd7WUzvJyC8LREa8P5q9V0MAwQbEOyDLrQl4hov_ZFvXUOnfaz3hLr9koW-M3MxrDdTUTf83PZNM4v3VgJoTDozC4T80DJxPtTvyLxe-e_Ia4Vr";
+  const imgGwen = "/images/chef-gwen.jpg";
 
   if (roleMode === "koki") {
     const kokiSteps = [

@@ -68,8 +68,7 @@ export default function ProfilPage() {
     },
   ];
 
-  const imgDanielAlt =
-    "https://lh3.googleusercontent.com/aida/ALJJyrDIW-4Zchrfyn2UVXR_Kn4-aYu8S6i_1gCTPaWKiNk0y0G0RdG0E6sONl9gvRIGweMmYQ-0YWxc9TApJajbJqk7cfwWxpFwd3iigRNwxu3kFPPxJDZMJycuFD1Eg6kMY_Mb9ciKgrobl7OaIHhpYFZuZXGohREFSlyAmal1kLpgSRWiOTwY3fQ58cFPrVBoAp7r262Gb2HipL_MbuTqzf1GB_JczWd1Cee2nO28UiCHdmEjaoaRCw";
+  const imgDanielAlt = "/images/chef-daniel.jpg";
 
   const handleSignOut = () => {
     setIsSignedIn(false);

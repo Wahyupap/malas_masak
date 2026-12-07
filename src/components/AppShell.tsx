@@ -34,8 +34,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isKoki = roleMode === "koki";
   const wrapperBg = isKoki ? "bg-primary-container/45" : "bg-[#B9C6BA]/40";
 
-  const danielNavAvatar =
-    "https://lh3.googleusercontent.com/aida/ALJJyrDIW-4Zchrfyn2UVXR_Kn4-aYu8S6i_1gCTPaWKiNk0y0G0RdG0E6sONl9gvRIGweMmYQ-0YWxc9TApJajbJqk7cfwWxpFwd3iigRNwxu3kFPPxJDZMJycuFD1Eg6kMY_Mb9ciKgrobl7OaIHhpYFZuZXGohREFSlyAmal1kLpgSRWiOTwY3fQ58cFPrVBoAp7r262Gb2HipL_MbuTqzf1GB_JczWd1Cee2nO28UiCHdmEjaoaRCw";
+  const danielNavAvatar = "/images/chef-daniel.jpg";
 
   const navLinkClass = (active: boolean) => {
     if (active) {

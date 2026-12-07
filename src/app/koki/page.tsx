@@ -15,8 +15,7 @@ export default function DaftarKokiPage() {
       id: 1,
       name: "Gwen",
       initials: "GW",
-      avatar:
-        "https://lh3.googleusercontent.com/aida/ALJJyrC0713OfeiO2n4JdJb0yiiCQq2YzpQSu4-uB456MgEVEGus_bpTnfyp0dUHLVLoGAZI7N93aB7O2OmQZJOvpkAU2785AWnGKa5fQVoU639bbLstufabWFDiU3yeGdnyvx0OJrd7WUzvJyC8LREa8P5q9V0MAwQbEOyDLrQl4hov_ZFvXUOnfaz3hLr9koW-M3MxrDdTUTf83PZNM4v3VgJoTDozC4T80DJxPtTvyLxe-e_Ia4Vr",
+      avatar: "/images/chef-gwen.jpg",
       dorm: "Asrama Melati",
       specialty: "Mie & sup hangat",
       rating: 5.0,
@@ -30,8 +29,7 @@ export default function DaftarKokiPage() {
       id: 2,
       name: "Daniel",
       initials: "DN",
-      avatar:
-        "https://lh3.googleusercontent.com/aida/ALJJyrDIW-4Zchrfyn2UVXR_Kn4-aYu8S6i_1gCTPaWKiNk0y0G0RdG0E6sONl9gvRIGweMmYQ-0YWxc9TApJajbJqk7cfwWxpFwd3iigRNwxu3kFPPxJDZMJycuFD1Eg6kMY_Mb9ciKgrobl7OaIHhpYFZuZXGohREFSlyAmal1kLpgSRWiOTwY3fQ58cFPrVBoAp7r262Gb2HipL_MbuTqzf1GB_JczWd1Cee2nO28UiCHdmEjaoaRCw",
+      avatar: "/images/chef-daniel.jpg",
       dorm: "Asrama Anggrek",
       specialty: "Nasi & tumisan",
       rating: 4.9,
@@ -45,8 +43,7 @@ export default function DaftarKokiPage() {
       id: 3,
       name: "Citra",
       initials: "CT",
-      avatar:
-        "https://lh3.googleusercontent.com/aida/ALJJyrDRDtssl4UHxMLZI3f_KBsLEc6bYfyAaf4sRpxEtFaoR4cDjKIF265t6rpEPgOWgvx-PVUcoMg9tvSNmbBzivYIq-T3P5_j6e1Ya7QWtW91insgZRhYvLzGX0B7vLQS3Qta6BDQON4x2HybrgO4TDtOZ-wcijjjPuKP7sJUZUWPLNJDNeDBE0s-bbUp970E9EqLm-C-5Eg7sYCZBN8m5jcrafGzZxqa7vN_pQx20JGHOWmpcEY",
+      avatar: "",
       dorm: "Asrama Melati",
       specialty: "Menu sehat & salad",
       rating: 5.0,
@@ -61,8 +58,7 @@ export default function DaftarKokiPage() {
       id: 5,
       name: "Pedorin",
       initials: "PD",
-      avatar:
-        "https://lh3.googleusercontent.com/aida/ALJJyrDRDtssl4UHxMLZI3f_KBsLEc6bYfyAaf4sRpxEtFaoR4cDjKIF265t6rpEPgOWgvx-PVUcoMg9tvSNmbBzivYIq-T3P5_j6e1Ya7QWtW91insgZRhYvLzGX0B7vLQS3Qta6BDQON4x2HybrgO4TDtOZ-wcijjjPuKP7sJUZUWPLNJDNeDBE0s-bbUp970E9EqLm-C-5Eg7sYCZBN8m5jcrafGzZxqa7vN_pQx20JGHOWmpcEY",
+      avatar: "/images/chef-pedorin.jpg",
       dorm: "Asrama Anggrek",
       specialty: "Menu sehat",
       rating: 4.8,

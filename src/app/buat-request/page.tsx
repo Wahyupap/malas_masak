@@ -19,24 +19,21 @@ function BuatRequestContent() {
       initials: "DN",
       rating: 4.9,
       specialty: "Nasi & tumisan",
-      avatar:
-        "https://lh3.googleusercontent.com/aida/ALJJyrBoIB3wlvHCzwlUOWuNf2f6tIYhfpYr2FyQlFx_Rpoa_tEHZa9DJEJ8x307FDy9mNhDWoBIGwXt9fYnTydzQDyfC0wnXCg5roe9QOSbM5gfExaa_2aHeubJyWdrF17Rv250d-Vp-XmqvQRilm-G1j9XXghbVMlv9SNHUIFNKwlF2pPrLQTU6jCMX1Y3S2QThqrEfLKZukndEggC0zxYqT3ckOT35eSce9vRdu9qOsBkye88Cg",
+      avatar: "/images/chef-daniel.jpg",
     },
     {
       name: "Gwen",
       initials: "GW",
       rating: 5.0,
       specialty: "Mie & sup",
-      avatar:
-        "https://lh3.googleusercontent.com/aida/ALJJyrC0713OfeiO2n4JdJb0yiiCQq2YzpQSu4-uB456MgEVEGus_bpTnfyp0dUHLVLoGAZI7N93aB7O2OmQZJOvpkAU2785AWnGKa5fQVoU639bbLstufabWFDiU3yeGdnyvx0OJrd7WUzvJyC8LREa8P5q9V0MAwQbEOyDLrQl4hov_ZFvXUOnfaz3hLr9koW-M3MxrDdTUTf83PZNM4v3VgJoTDozC4T80DJxPtTvyLxe-e_Ia4Vr",
+      avatar: "/images/chef-gwen.jpg",
     },
     {
       name: "Pedorin",
       initials: "PD",
       rating: 4.8,
       specialty: "Menu sehat",
-      avatar:
-        "https://lh3.googleusercontent.com/aida/ALJJyrDRDtssl4UHxMLZI3f_KBsLEc6bYfyAaf4sRpxEtFaoR4cDjKIF265t6rpEPgOWgvx-PVUcoMg9tvSNmbBzivYIq-T3P5_j6e1Ya7QWtW91insgZRhYvLzGX0B7vLQS3Qta6BDQON4x2HybrgO4TDtOZ-wcijjjPuKP7sJUZUWPLNJDNeDBE0s-bbUp970E9EqLm-C-5Eg7sYCZBN8m5jcrafGzZxqa7vN_pQx20JGHOWmpcEY",
+      avatar: "/images/chef-pedorin.jpg",
     },
     { name: "Salsa", initials: "SA", rating: 4.9, specialty: "Camilan manis", avatar: "" },
     { name: "Raka", initials: "RK", rating: 4.8, specialty: "Lauk rumahan", avatar: "" },
@@ -51,43 +48,37 @@ function BuatRequestContent() {
       id: "m1",
       name: "Nasi Goreng Kampung",
       price: 18000,
-      image:
-        "https://lh3.googleusercontent.com/aida/ALJJyrDJl4eExKIs9tSMl9Fw5QGB00vtQF8fkdP5O0VTWOGFM47kyZYec4BU9gXo78N71ITseJrIrUHCP8f9u_iP7gduv1-PYZGYa7WxNAO5wQkBTye_e-fzvGTX4ShwtPY0j_PwKn29addCu3_KTuBAp2zHrKI0NLJZV6kiS_rx8L76RiSMUGa1ZqTxvrGhWJPjdKTIMgzrJPLkxdRNrM1eahFepYRzCNUrWkXEbnEoJHXBPID_w-4-GBGB098",
+      image: "/images/hero-nasi-goreng.jpg",
     },
     {
       id: "m2",
       name: "Rice Bowl Ayam Teriyaki",
       price: 20000,
-      image:
-        "https://lh3.googleusercontent.com/aida/ALJJyrA5MrJFDZsaZwNAPgXuS68J2Eu6JTCfYB-1EJ5p4BKhESGY8dC1VaPJSLL0EMSTWzeBHoqxiKEDCRXQdZsFvi_gNTeYHUQvq53K8ceBGdyJNYmhsm7uSRZYGma3BEflHfWU3CTcZu8uPooeywif7xR6l_w4pvZY4XOU-FXXt2bMSvEEvuYZpAHZ8jG1lcKzP_7koRkMoYbf4E-PzhLU-u9XwcjmxMb8byxC_yd6H12EumqfznqC_QR2COIVCQ",
+      image: "/images/menu-rice-bowl.jpg",
     },
     {
       id: "m3",
       name: "Tumis Kangkung & Tempe",
       price: 14000,
-      image:
-        "https://lh3.googleusercontent.com/aida/ALJJyrDvw8OPNsvUsDBz7YkJQbHTCXdvcefWKzdUn2F86IMspkvvcPheROC4LHls8W2NzeZ1MMEjDLc77raRnPFXV5VSWU2eHFzFwWbFBM2MFHHqdhiTAjIGbAqKNkLnaTqTrkbMIto-uFPQJmIyizQ1UvVG42C9ljCFnTAty0EUHNTiayBZBrAK4-iDSB1pDpoZiLyx51Poi2WS2X2J6CyujRLSwlGXD4KnESItvkC4anaaTRKBGt8X4XWHvjEO",
+      image: "",
     },
     {
       id: "m4",
       name: "Mie Tek-Tek Kuah Spesial",
       price: 17000,
-      image:
-        "https://lh3.googleusercontent.com/aida/ALJJyrBr2LxfhO__OjvhvxcWJ8gE2Vx3j9JnoPsGWStXbTI2ig9p-umvccIvPQEMW8slnaOu8cuPwXVHME6hjJcIbYXQJgSHOolicxVilZ7i-abZtiH1PezbmOlJ28Vjk9FzEITaBzg2h4SGp8Ws_SQzk0lkh6WKHQSunZoqZetzLa4l_y6zNobQ9Bv68zcKMELXg-Pwr5hJ39MsbagTTgKz9EUX7rAKBZjSOrauEtuTAE-MWY_E8iICYQ",
+      image: "/images/menu-mie-sup.jpg",
     },
     {
       id: "m5",
       name: "Ayam Geprek Sambal Matah",
       price: 19000,
-      image:
-        "https://lh3.googleusercontent.com/aida/ALJJyrA5MrJFDZsaZwNAPgXuS68J2Eu6JTCfYB-1EJ5p4BKhESGY8dC1VaPJSLL0EMSTWzeBHoqxiKEDCRXQdZsFvi_gNTeYHUQvq53K8ceBGdyJNYmhsm7uSRZYGma3BEflHfWU3CTcZu8uPooeywif7xR6l_w4pvZY4XOU-FXXt2bMSvEEvuYZpAHZ8jG1lcKzP_7koRkMoYbf4E-PzhLU-u9XwcjmxMb8byxC_yd6H12EumqfznqC_QR2COIVCQ",
+      image: "/images/menu-rice-bowl.jpg",
     },
     {
       id: "m6",
       name: "Soto Ayam Lamongan",
       price: 17000,
-      image:
-        "https://lh3.googleusercontent.com/aida/ALJJyrBr2LxfhO__OjvhvxcWJ8gE2Vx3j9JnoPsGWStXbTI2ig9p-umvccIvPQEMW8slnaOu8cuPwXVHME6hjJcIbYXQJgSHOolicxVilZ7i-abZtiH1PezbmOlJ28Vjk9FzEITaBzg2h4SGp8Ws_SQzk0lkh6WKHQSunZoqZetzLa4l_y6zNobQ9Bv68zcKMELXg-Pwr5hJ39MsbagTTgKz9EUX7rAKBZjSOrauEtuTAE-MWY_E8iICYQ",
+      image: "/images/menu-mie-sup.jpg",
     },
   ];
 

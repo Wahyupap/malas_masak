@@ -8,11 +8,9 @@ import { SafeImg, formatRp } from "./BrandElements";
 export function BerandaPemesan() {
   const { isSignedIn } = useApp();
 
-  const heroImage =
-    "https://lh3.googleusercontent.com/aida/ALJJyrD1hCWlwCMkQJsJjXuusOZb3wIbWPI7PXUUF0EGZ9qo_oPh7PeQ2pH39mrGqyPRrW8SUQlQJm7b671cupnq7FW6yhnQfTcEg0gwWJUDMbJ2vQ41CC-0v0j8JXAYXFSIH99pWWNLPzz1Mb_zuWqyiZl-ZrzCrQEUw4ajUIYLVfQKod-I82b0lxln5OHrBh04q2vDxuUtQ6oick9aDr1xBIUVCd1-epNBZy0u2jjDyit_tMhhPLRHrdjhuQJk";
+  const heroImage = "/images/hero-nasi-goreng.jpg";
 
-  const heroDanielAvatar =
-    "https://lh3.googleusercontent.com/aida/ALJJyrBoIB3wlvHCzwlUOWuNf2f6tIYhfpYr2FyQlFx_Rpoa_tEHZa9DJEJ8x307FDy9mNhDWoBIGwXt9fYnTydzQDyfC0wnXCg5roe9QOSbM5gfExaa_2aHeubJyWdrF17Rv250d-Vp-XmqvQRilm-G1j9XXghbVMlv9SNHUIFNKwlF2pPrLQTU6jCMX1Y3S2QThqrEfLKZukndEggC0zxYqT3ckOT35eSce9vRdu9qOsBkye88Cg";
+  const heroDanielAvatar = "/images/chef-daniel.jpg";
 
   const trustBadges = [
     { icon: "verified", line1: "Koki terverifikasi", line2: "NIM kampus" },
@@ -51,8 +49,7 @@ export function BerandaPemesan() {
       specialty: "Nasi & tumisan",
       rating: "4.9 ★ · 24 pesanan",
       offsetClass: "",
-      avatar:
-        "https://lh3.googleusercontent.com/aida/ALJJyrBoIB3wlvHCzwlUOWuNf2f6tIYhfpYr2FyQlFx_Rpoa_tEHZa9DJEJ8x307FDy9mNhDWoBIGwXt9fYnTydzQDyfC0wnXCg5roe9QOSbM5gfExaa_2aHeubJyWdrF17Rv250d-Vp-XmqvQRilm-G1j9XXghbVMlv9SNHUIFNKwlF2pPrLQTU6jCMX1Y3S2QThqrEfLKZukndEggC0zxYqT3ckOT35eSce9vRdu9qOsBkye88Cg",
+      avatar: "/images/chef-daniel.jpg",
       waHref:
         "https://wa.me/6281234567801?text=Halo%20Daniel%2C%20aku%20mau%20minta%20masakin%20lewat%20malas%20masak!",
     },
@@ -62,8 +59,7 @@ export function BerandaPemesan() {
       specialty: "Mie & sup hangat",
       rating: "5.0 ★ · 31 pesanan",
       offsetClass: "sm:-translate-y-3",
-      avatar:
-        "https://lh3.googleusercontent.com/aida/ALJJyrC0713OfeiO2n4JdJb0yiiCQq2YzpQSu4-uB456MgEVEGus_bpTnfyp0dUHLVLoGAZI7N93aB7O2OmQZJOvpkAU2785AWnGKa5fQVoU639bbLstufabWFDiU3yeGdnyvx0OJrd7WUzvJyC8LREa8P5q9V0MAwQbEOyDLrQl4hov_ZFvXUOnfaz3hLr9koW-M3MxrDdTUTf83PZNM4v3VgJoTDozC4T80DJxPtTvyLxe-e_Ia4Vr",
+      avatar: "/images/chef-gwen.jpg",
       waHref:
         "https://wa.me/6281234567802?text=Halo%20Gwen%2C%20aku%20mau%20minta%20masakin%20lewat%20malas%20masak!",
     },
@@ -73,8 +69,7 @@ export function BerandaPemesan() {
       specialty: "Menu sehat",
       rating: "4.8 ★ · 19 pesanan",
       offsetClass: "",
-      avatar:
-        "https://lh3.googleusercontent.com/aida/ALJJyrDRDtssl4UHxMLZI3f_KBsLEc6bYfyAaf4sRpxEtFaoR4cDjKIF265t6rpEPgOWgvx-PVUcoMg9tvSNmbBzivYIq-T3P5_j6e1Ya7QWtW91insgZRhYvLzGX0B7vLQS3Qta6BDQON4x2HybrgO4TDtOZ-wcijjjPuKP7sJUZUWPLNJDNeDBE0s-bbUp970E9EqLm-C-5Eg7sYCZBN8m5jcrafGzZxqa7vN_pQx20JGHOWmpcEY",
+      avatar: "/images/chef-pedorin.jpg",
       waHref:
         "https://wa.me/6281234567803?text=Halo%20Pedorin%2C%20aku%20mau%20minta%20masakin%20lewat%20malas%20masak!",
     },
