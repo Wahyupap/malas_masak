@@ -1,0 +1,6 @@
+{
+  "name": "malas masak",
+  "description": "Platform pesan masak mahasiswa Seni Kuliner di Dorm PIB. Tulis request, pilih koki terverifikasi, dan makanan hangat diantar ke kamar asrama.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
