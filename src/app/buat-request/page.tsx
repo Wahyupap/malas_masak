@@ -10,7 +10,7 @@ function BuatRequestContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const chefFromQuery = searchParams.get("chef");
-  const { showToast, pemesanRoom } = useApp();
+  const { showToast, pemesanRoom, createRequest } = useApp();
 
   // Inline dummy data for chef picker & chef menu list
   const pickerChefs = [
@@ -153,12 +153,49 @@ function BuatRequestContent() {
       bahanSource === "menu"
         ? firstMenuName || "Nasi Goreng Kampung"
         : customDish.trim() || "Nasi telur dadar krispi";
-    showToast(`Request "${dishTitle}" terkirim (${formatRp(grandTotal)})!`);
-    router.push(
-      `/pesanan/detail?mode=${requestKind === "chef" ? "tertentu" : "publik"}&chef=${encodeURIComponent(
-        selectedChef
-      )}`
+    const timeLabel =
+      whenMode === "secepatnya"
+        ? "Secepatnya"
+        : `${jadwalTime || "19:30"} WIB`;
+    const notesText =
+      bahanSource === "menu"
+        ? catatanMenu.trim() || "Sesuai menu standar koki"
+        : customDish.trim() || "Masak sesuai referensi";
+    const icon =
+      bahanSource === "menu"
+        ? "skillet"
+        : dishTitle.toLowerCase().includes("sup") || dishTitle.toLowerCase().includes("mie")
+        ? "ramen_dining"
+        : "rice_bowl";
+
+    const created = createRequest({
+      title: dishTitle,
+      category: bahanSource === "menu" ? "Menu chef" : "Custom request",
+      icon,
+      deliverTo: deliverTo.trim() || pemesanRoom || "Asrama Melati · B105",
+      requestKind,
+      selectedChef: requestKind === "chef" ? selectedChef : undefined,
+      timeLabel,
+      isUrgent: whenMode === "secepatnya",
+      bahanSource,
+      bahanDetail:
+        bahanSource === "sendiri"
+          ? sendiriMode === "tulis"
+            ? sendiriList.trim()
+            : "Foto bahan terlampir"
+          : undefined,
+      notes: notesText,
+      menuSubtotal: bahanSource === "menu" ? menuSubtotal : 0,
+      menuCount: bahanSource === "menu" ? menuCount : 0,
+      wage: Math.max(0, tipOrWage),
+      taxFee,
+      total: grandTotal,
+    });
+
+    showToast(
+      `Request ${created.orderCode} "${created.title}" terkirim (${formatRp(created.total)})!`
     );
+    router.push(`/pesanan/detail?code=${encodeURIComponent(created.orderCode)}`);
   };
 
   return (

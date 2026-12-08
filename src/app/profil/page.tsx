@@ -19,7 +19,23 @@ export default function ProfilPage() {
     chefRoom,
     setChefRoom,
     showToast,
+    requests,
+    setSelectedOrderCode,
   } = useApp();
+
+  const kokiActiveOrders = requests.filter(
+    (r) =>
+      (r.status === "cooking" || r.status === "ready" || r.status === "delivered") &&
+      (r.approvedChef === "Daniel" || r.selectedChef === "Daniel")
+  );
+
+  const pemesanActiveOrders = requests.filter(
+    (r) => r.customerName === "Salsa" && r.status !== "cancelled" && r.status !== "completed"
+  );
+  const pemesanActiveOrder =
+    pemesanActiveOrders.find((r) => r.status === "cooking" || r.status === "ready") ||
+    pemesanActiveOrders[0] ||
+    requests[0];
 
   const [editingRoom, setEditingRoom] = useState(false);
   const [draftPemesanRoom, setDraftPemesanRoom] = useState(pemesanRoom);
@@ -227,24 +243,48 @@ export default function ProfilPage() {
                 </Link>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-                <div className="rounded-2xl bg-white/10 p-gutter-md">
-                  <span className="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-[11px]">
-                    Sedang dimasak
-                  </span>
-                  <p className="font-title text-title-md mt-2">#MM-204 · Nasi goreng kampung</p>
-                  <p className="font-body text-body-sm text-primary-container/80">
-                    Salsa · Melati B108 · Rp 15.000
-                  </p>
-                </div>
-                <div className="rounded-2xl bg-white/10 p-gutter-md">
-                  <span className="px-2.5 py-0.5 rounded-full bg-sage-soft text-secondary font-label text-[11px]">
-                    Siap diantar
-                  </span>
-                  <p className="font-title text-title-md mt-2">#MM-207 · Sup ayam jahe hangat</p>
-                  <p className="font-body text-body-sm text-primary-container/80">
-                    Rizky · Anggrek A112 · Rp 18.000
-                  </p>
-                </div>
+                {kokiActiveOrders.length === 0 ? (
+                  <div className="sm:col-span-2 rounded-2xl bg-white/10 p-gutter-md flex items-center justify-between gap-gutter-md flex-wrap">
+                    <p className="font-body text-body-sm text-primary-container/80">
+                      Belum ada orderan aktif yang sedang dimasak. Ambil request di beranda koki.
+                    </p>
+                    <Link
+                      href="/"
+                      className="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm"
+                    >
+                      Lihat request masuk
+                    </Link>
+                  </div>
+                ) : (
+                  kokiActiveOrders.slice(0, 4).map((ord) => (
+                    <Link
+                      key={ord.orderCode}
+                      href={`/pesanan/detail?code=${encodeURIComponent(ord.orderCode)}`}
+                      onClick={() => setSelectedOrderCode(ord.orderCode)}
+                      className="rounded-2xl bg-white/10 hover:bg-white/15 p-gutter-md transition-colors block"
+                    >
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full font-label text-[11px] ${
+                          ord.status === "ready" || ord.status === "delivered"
+                            ? "bg-sage-soft text-secondary"
+                            : "bg-primary text-on-primary"
+                        }`}
+                      >
+                        {ord.status === "ready"
+                          ? "Siap diantar"
+                          : ord.status === "delivered"
+                          ? "Diantar"
+                          : "Sedang dimasak"}
+                      </span>
+                      <p className="font-title text-title-md mt-2">
+                        {ord.orderCode} · {ord.title}
+                      </p>
+                      <p className="font-body text-body-sm text-primary-container/80">
+                        {ord.customerName} · {ord.deliverTo} · {formatRp(ord.wage)}
+                      </p>
+                    </Link>
+                  ))
+                )}
               </div>
             </div>
 
@@ -416,15 +456,31 @@ export default function ProfilPage() {
           <div className="bg-secondary-container text-on-secondary-container rounded-3xl p-gutter-lg shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
             <div>
               <span className="px-3 py-1 rounded-full bg-surface-container-lowest text-on-surface font-label text-label-sm">
-                Pesanan aktif · #MM-204
+                Pesanan aktif · {pemesanActiveOrder.orderCode}
               </span>
               <h2 className="font-headline text-headline-sm mt-2">
-                Nasi goreng kampung · Koki Gwen
+                {pemesanActiveOrder.title}
+                {pemesanActiveOrder.approvedChef
+                  ? ` · Koki ${pemesanActiveOrder.approvedChef}`
+                  : pemesanActiveOrder.selectedChef
+                  ? ` · Menunggu Koki ${pemesanActiveOrder.selectedChef}`
+                  : " · Request Publik"}
               </h2>
-              <p className="font-body text-body-sm">Sedang dimasak · Estimasi tiba 19:30 WIB</p>
+              <p className="font-body text-body-sm">
+                {pemesanActiveOrder.status === "cooking"
+                  ? `Sedang dimasak · Estimasi ${pemesanActiveOrder.eta || pemesanActiveOrder.timeLabel}`
+                  : pemesanActiveOrder.status === "ready"
+                  ? "Siap diantar ke kamarmu"
+                  : pemesanActiveOrder.status === "delivered"
+                  ? "Sedang diantar ke kamar"
+                  : pemesanActiveOrder.status === "waiting_chef"
+                  ? "Menunggu konfirmasi koki"
+                  : `${pemesanActiveOrder.applicantsCount} koki tertarik · ${formatRp(pemesanActiveOrder.total)}`}
+              </p>
             </div>
             <Link
-              href="/pesanan"
+              href={`/pesanan/detail?code=${encodeURIComponent(pemesanActiveOrder.orderCode)}`}
+              onClick={() => setSelectedOrderCode(pemesanActiveOrder.orderCode)}
               className="px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-headline text-label-md shadow-sm whitespace-nowrap"
             >
               Lacak

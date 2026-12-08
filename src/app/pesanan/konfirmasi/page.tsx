@@ -9,34 +9,10 @@ import { formatRp } from "@/components/BrandElements";
 function KonfirmasiContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const codeParam = searchParams.get("code") || "#MM-208";
-  const { showToast } = useApp();
+  const codeParam = searchParams.get("code");
+  const { showToast, getOrderByCode, confirmChefOrder, setSelectedOrderCode } = useApp();
 
-  // Inline dummy order options for chef confirmation
-  const orders = [
-    {
-      orderCode: "#MM-208",
-      title: "Nasi telur dadar krispi & sambal terasi",
-      customerName: "Salsa",
-      dorm: "Asrama Melati",
-      room: "B204",
-      timeLabel: "Secepatnya",
-      wage: 15000,
-      notes: "Telur dadar digoreng garing, sambal terasi dipisah, nasi hangat porsi sedang.",
-    },
-    {
-      orderCode: "#MM-209",
-      title: "Sup ayam jahe hangat, tanpa micin",
-      customerName: "Rizky",
-      dorm: "Asrama Anggrek",
-      room: "A112",
-      timeLabel: "19:30 WIB",
-      wage: 18000,
-      notes: "Jahe agak banyak untuk hangat di badan, tanpa penyedap rasa tambahan.",
-    },
-  ];
-
-  const request = orders.find((o) => o.orderCode === codeParam) || orders[0];
+  const request = getOrderByCode(codeParam);
 
   const [eta, setEta] = useState("20 menit");
   const [showRejectBox, setShowRejectBox] = useState(false);
@@ -78,6 +54,7 @@ function KonfirmasiContent() {
           <p className="font-title text-title-md text-on-secondary-container">{statusBanner}</p>
           <Link
             href="/pesanan"
+            onClick={() => setSelectedOrderCode(request.orderCode)}
             className="px-gutter-md py-2 rounded-full bg-secondary text-on-secondary font-label text-label-sm"
           >
             Masuk ke Orderan Aktif
@@ -90,7 +67,7 @@ function KonfirmasiContent() {
           <article className="bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
             <h2 className="font-headline text-headline-sm">{request.title}</h2>
             <p className="font-body text-body-md text-on-surface-variant">
-              Pemesan: <strong>{request.customerName}</strong> ({request.dorm} · {request.room})
+              Pemesan: <strong>{request.customerName}</strong> ({request.deliverTo})
             </p>
             <p className="font-body text-body-md bg-surface-container-low rounded-2xl p-gutter-md">
               {request.notes}
@@ -133,6 +110,8 @@ function KonfirmasiContent() {
           <button
             type="button"
             onClick={() => {
+              confirmChefOrder(request.orderCode, eta, "Daniel");
+              setSelectedOrderCode(request.orderCode);
               setStatusBanner(
                 `Orderan ${request.orderCode} dikonfirmasi! Estimasi siap dalam ${eta}.`
               );

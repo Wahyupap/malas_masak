@@ -1,16 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useApp } from "@/components/AppContext";
 import { SafeImg } from "@/components/BrandElements";
 
-export default function ApproveChefPage() {
-  const { showToast } = useApp();
-  const [approvedChef, setApprovedChef] = useState<string | null>(null);
-  const [rejectedChefs, setRejectedChefs] = useState<string[]>([]);
+function ApproveChefContent() {
+  const searchParams = useSearchParams();
+  const codeParam = searchParams.get("code");
+  const { showToast, getOrderByCode, approveChefForRequest, setSelectedOrderCode } = useApp();
 
-  // Inline dummy data for 3 applicants on request #MM-208
+  const order = getOrderByCode(codeParam);
+  const [rejectedChefs, setRejectedChefs] = useState<string[]>([]);
+  const approvedChef = order.approvedChef || null;
+
+  // Inline dummy data for 3 applicants
   const applicants = [
     {
       name: "Daniel",
@@ -23,7 +28,7 @@ export default function ApproveChefPage() {
       eta: "~15 menit",
       badge: "Tercepat",
       pitch:
-        "Bahan sudah ready di dapur lantai 2, bisa langsung dimasak sekarang dan diantar ke B204.",
+        `Bahan sudah ready di dapur lantai 2, bisa langsung dimasak sekarang dan diantar ke ${order.room}.`,
       wa: "6281234567801",
       avatarBg: "bg-sage-soft text-secondary",
     },
@@ -38,7 +43,7 @@ export default function ApproveChefPage() {
       eta: "~20 menit",
       badge: "",
       pitch:
-        "Bisa goreng telur dadar ekstra krispi sesuai catatan, sambal terasi baru ulek.",
+        "Bisa dimasak ekstra gurih sesuai catatanmu, bahan segar dan siap antar cepat.",
       wa: "6281234567802",
       avatarBg: "bg-primary-container text-on-primary-container",
     },
@@ -52,7 +57,7 @@ export default function ApproveChefPage() {
       completed: 31,
       eta: "~25 menit",
       badge: "",
-      pitch: "Siap antar langsung ke kamar B204 setelah matang, gratis kerupuk.",
+      pitch: `Siap antar langsung ke ${order.deliverTo} setelah matang, gratis kerupuk.`,
       wa: "6281234567803",
       avatarBg: "bg-sage-soft text-secondary",
     },
@@ -63,7 +68,7 @@ export default function ApproveChefPage() {
       <div className="flex items-center justify-between gap-gutter-md flex-wrap">
         <div className="flex items-center gap-gutter-md">
           <Link
-            href="/pesanan/detail"
+            href={`/pesanan/detail?code=${encodeURIComponent(order.orderCode)}`}
             aria-label="Kembali"
             className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low"
           >
@@ -75,7 +80,7 @@ export default function ApproveChefPage() {
             <div className="flex items-center gap-gutter-xs flex-wrap">
               <h1 className="font-headline text-headline-lg">Pilih & Approve Chef</h1>
               <span className="px-3 py-1 rounded-full bg-sage-soft text-secondary font-label text-label-sm">
-                #MM-208 · Publik
+                {order.orderCode} · {order.requestKind === "publik" ? "Publik" : "Chef"}
               </span>
             </div>
             <p className="font-body text-body-md text-on-surface-variant">
@@ -93,7 +98,7 @@ export default function ApproveChefPage() {
             </span>
             <div>
               <p className="font-title text-title-md text-on-secondary-container">
-                Chef {approvedChef} terpilih untuk memasak pesanan #MM-208!
+                Chef {approvedChef} terpilih untuk memasak pesanan {order.orderCode}!
               </p>
               <p className="font-body text-body-sm text-on-surface-variant">
                 Notifikasi sudah dikirim ke {approvedChef}. Pantau status masak di halaman Pesanan.
@@ -102,6 +107,7 @@ export default function ApproveChefPage() {
           </div>
           <Link
             href="/pesanan"
+            onClick={() => setSelectedOrderCode(order.orderCode)}
             className="px-gutter-md py-2 rounded-full bg-secondary text-on-secondary font-label text-label-sm"
           >
             Lihat Pesanan Aktif
@@ -154,7 +160,9 @@ export default function ApproveChefPage() {
                     </div>
                   </div>
                   <a
-                    href={`https://wa.me/${chef.wa}?text=Halo%20${chef.name}%2C%20aku%20mau%20tanya%20soal%20lamaran%20pesanan%20%23MM-208`}
+                    href={`https://wa.me/${chef.wa}?text=Halo%20${chef.name}%2C%20aku%20mau%20tanya%20soal%20lamaran%20pesanan%20${encodeURIComponent(
+                      order.orderCode
+                    )}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-outline font-label text-label-sm text-secondary hover:bg-sage-soft"
@@ -181,8 +189,9 @@ export default function ApproveChefPage() {
                     type="button"
                     disabled={Boolean(approvedChef) || isRejected}
                     onClick={() => {
-                      setApprovedChef(chef.name);
-                      showToast(`Chef ${chef.name} disetujui untuk memasak #MM-208!`);
+                      approveChefForRequest(order.orderCode, chef.name);
+                      setSelectedOrderCode(order.orderCode);
+                      showToast(`Chef ${chef.name} disetujui untuk memasak ${order.orderCode}!`);
                     }}
                     className="px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm disabled:opacity-50 cursor-pointer"
                   >
@@ -197,8 +206,8 @@ export default function ApproveChefPage() {
         <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-secondary-container text-on-secondary-container rounded-3xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
           <h2 className="font-headline text-headline-sm">Status pemilihan chef</h2>
           <div className="bg-white/30 rounded-2xl p-gutter-md flex flex-col gap-2">
-            <p className="font-label text-label-sm">Order #MM-208</p>
-            <p className="font-title text-title-md">Nasi telur dadar krispi & sambal terasi</p>
+            <p className="font-label text-label-sm">Order {order.orderCode}</p>
+            <p className="font-title text-title-md">{order.title}</p>
             <p className="font-body text-body-sm">
               {approvedChef
                 ? `Chef terpilih: ${approvedChef} (Sedang dipersiapkan)`
@@ -207,6 +216,7 @@ export default function ApproveChefPage() {
           </div>
           <Link
             href="/pesanan"
+            onClick={() => setSelectedOrderCode(order.orderCode)}
             className="w-full py-3.5 rounded-full bg-secondary text-on-secondary font-headline text-label-md text-center"
           >
             Pantau Pesanan Sekarang
@@ -214,5 +224,13 @@ export default function ApproveChefPage() {
         </aside>
       </div>
     </main>
+  );
+}
+
+export default function ApproveChefPage() {
+  return (
+    <Suspense fallback={<div className="max-w-6xl mx-auto p-8 font-body">Memuat daftar chef pelamar...</div>}>
+      <ApproveChefContent />
+    </Suspense>
   );
 }

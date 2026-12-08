@@ -6,7 +6,11 @@ import { useApp } from "./AppContext";
 import { SafeImg, formatRp } from "./BrandElements";
 
 export function BerandaPemesan() {
-  const { isSignedIn } = useApp();
+  const { isSignedIn, requests, setSelectedOrderCode } = useApp();
+
+  const openRequests = requests.filter((r) => r.status === "open");
+  const activeCooking =
+    requests.find((r) => r.status === "cooking" || r.status === "ready") || requests[0];
 
   const heroImage = "/images/hero-nasi-goreng.jpg";
 
@@ -75,46 +79,12 @@ export function BerandaPemesan() {
     },
   ];
 
-  const openRequests = [
-    {
-      code: "#MM-208",
-      category: "Nasi & lauk",
-      timeLabel: "Secepatnya",
-      timeClass: "text-secondary",
-      icon: "rice_bowl",
-      iconWrap: "bg-primary-container text-primary",
-      title: "Nasi telur dadar krispi & sambal terasi",
-      meta: "Asrama Melati · B204 · Koki belanja",
-      wage: 15000,
-    },
-    {
-      code: "#MM-209",
-      category: "Mie & sup",
-      timeLabel: "19:30 WIB",
-      timeClass: "text-on-surface-variant tabular-nums",
-      icon: "ramen_dining",
-      iconWrap: "bg-sage-soft text-secondary",
-      title: "Sup ayam jahe hangat, tanpa micin",
-      meta: "Asrama Anggrek · A112 · Bahan tersedia",
-      wage: 18000,
-    },
-    {
-      code: "#MM-210",
-      category: "Camilan",
-      timeLabel: "Secepatnya",
-      timeClass: "text-secondary",
-      icon: "bakery_dining",
-      iconWrap: "bg-primary-container text-primary",
-      title: "Pisang goreng keju cokelat 2 porsi",
-      meta: "Asrama Melati · B308 · Koki belanja",
-      wage: 12000,
-    },
-  ];
+
 
   const kokiCtaStats = [
-    { value: "240", label: "Poin koki" },
-    { value: "4.9 ★", label: "Rating" },
-    { value: "0", label: "Flag" },
+    { value: "15rb+", label: "Avg Upah / order" },
+    { value: "24", label: "Koki aktif" },
+    { value: "Bebas", label: "Atur jadwal" },
   ];
 
   const trustPoints = [
@@ -217,7 +187,9 @@ export function BerandaPemesan() {
             <div>
               <p className="font-title text-label-md">Sedang dimasak</p>
               <p className="font-body text-body-sm text-on-surface-variant">
-                Pesanan #MM-204 · 19:30 WIB
+                {activeCooking
+                  ? `Pesanan ${activeCooking.orderCode} · ${activeCooking.timeLabel}`
+                  : "Belum ada pesanan aktif"}
               </p>
             </div>
           </Link>
@@ -377,48 +349,66 @@ export function BerandaPemesan() {
           <div className="flex-1 border-t border-outline" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
-          {openRequests.map((req) => (
-            <article
-              key={req.code}
-              className="card-lift bg-surface-container-lowest border border-outline rounded-[28px] p-gutter-md flex flex-col justify-between gap-gutter-md shadow-sm"
+        {openRequests.length === 0 ? (
+          <div className="bg-surface-container-lowest border border-outline rounded-[28px] p-gutter-lg text-center flex flex-col items-center gap-gutter-sm">
+            <p className="font-title text-title-md">Semua request terbuka sudah diambil koki!</p>
+            <p className="font-body text-body-sm text-on-surface-variant">
+              Buat request baru agar koki asrama bisa langsung memasakkan untukmu.
+            </p>
+            <Link
+              href="/buat-request"
+              className="px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md"
             >
-              <div className="flex gap-gutter-md">
-                <div
-                  className={`w-20 h-20 rounded-2xl flex items-center justify-center shrink-0 ${req.iconWrap}`}
-                >
-                  <span className="material-symbols-outlined text-[38px]" aria-hidden="true">
-                    {req.icon}
-                  </span>
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-gutter-xs flex-wrap">
-                    <span className="px-2.5 py-0.5 rounded-full bg-surface-container-low font-label text-label-sm">
-                      {req.category}
-                    </span>
-                    <span className={`font-label text-label-sm ${req.timeClass}`}>
-                      {req.timeLabel}
+              Buat request baru
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            {openRequests.map((req) => (
+              <article
+                key={req.orderCode}
+                className="card-lift bg-surface-container-lowest border border-outline rounded-[28px] p-gutter-md flex flex-col justify-between gap-gutter-md shadow-sm"
+              >
+                <div className="flex gap-gutter-md">
+                  <div
+                    className={`w-20 h-20 rounded-2xl flex items-center justify-center shrink-0 ${req.iconWrap}`}
+                  >
+                    <span className="material-symbols-outlined text-[38px]" aria-hidden="true">
+                      {req.icon}
                     </span>
                   </div>
-                  <h3 className="font-title text-title-md mt-1">{req.title}</h3>
-                  <p className="font-body text-body-sm text-on-surface-variant">{req.meta}</p>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-gutter-xs flex-wrap">
+                      <span className="px-2.5 py-0.5 rounded-full bg-surface-container-low font-label text-label-sm">
+                        {req.category}
+                      </span>
+                      <span className={`font-label text-label-sm ${req.timeClass}`}>
+                        {req.timeLabel}
+                      </span>
+                    </div>
+                    <h3 className="font-title text-title-md mt-1">{req.title}</h3>
+                    <p className="font-body text-body-sm text-on-surface-variant">
+                      {req.deliverTo} · {req.bahanMode}
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <div className="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
-                <div>
-                  <p className="font-label text-label-sm text-on-surface-variant">Upah koki</p>
-                  <p className="font-title text-title-md tabular-nums">{formatRp(req.wage)}</p>
+                <div className="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                  <div>
+                    <p className="font-label text-label-sm text-on-surface-variant">Upah koki</p>
+                    <p className="font-title text-title-md tabular-nums">{formatRp(req.wage)}</p>
+                  </div>
+                  <Link
+                    href={`/pesanan/detail?code=${encodeURIComponent(req.orderCode)}`}
+                    onClick={() => setSelectedOrderCode(req.orderCode)}
+                    className="px-gutter-lg py-2.5 rounded-full bg-surface-container-lowest border border-outline text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change"
+                  >
+                    Detail
+                  </Link>
                 </div>
-                <Link
-                  href={`/pesanan/detail?code=${encodeURIComponent(req.code)}`}
-                  className="px-gutter-lg py-2.5 rounded-full bg-surface-container-lowest border border-outline text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change"
-                >
-                  Detail
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* KOKI CTA BAND */}

@@ -6,10 +6,17 @@ import { useApp } from "./AppContext";
 import { formatRp } from "./BrandElements";
 
 export function BerandaKoki() {
-  const { chefReady, toggleChefReady, toggleRole, showToast } = useApp();
+  const {
+    chefReady,
+    toggleChefReady,
+    toggleRole,
+    showToast,
+    requests,
+    takeRequestAsChef,
+    updateOrderStatus,
+    setSelectedOrderCode,
+  } = useApp();
   const [filter, setFilter] = useState<"all" | "urgent" | "belanja" | "tersedia">("all");
-  const [takenCodes, setTakenCodes] = useState<string[]>([]);
-  const [readyOrders, setReadyOrders] = useState<string[]>(["#MM-201"]);
 
   const kokiStats = [
     {
@@ -32,99 +39,37 @@ export function BerandaKoki() {
     },
   ];
 
+  const orderanTersedia = useMemo(
+    () =>
+      requests.filter(
+        (r) =>
+          r.status === "open" ||
+          (r.status === "waiting_chef" && r.selectedChef === "Daniel")
+      ),
+    [requests]
+  );
+
+  const masakanAktif = useMemo(
+    () =>
+      requests.filter(
+        (r) =>
+          (r.status === "cooking" || r.status === "ready") &&
+          (r.approvedChef === "Daniel" || r.selectedChef === "Daniel")
+      ),
+    [requests]
+  );
+
+  const priorityOrder = useMemo(
+    () => [...orderanTersedia].sort((a, b) => b.wage - a.wage)[0],
+    [orderanTersedia]
+  );
+
   const filterChips = [
-    { id: "all", label: "Semua (6)" },
+    { id: "all", label: `Semua (${orderanTersedia.length})` },
     { id: "urgent", label: "Secepatnya" },
     { id: "belanja", label: "Koki belanja" },
     { id: "tersedia", label: "Bahan tersedia" },
   ] as const;
-
-  const orderanTersedia = [
-    {
-      code: "#MM-208",
-      icon: "rice_bowl",
-      category: "Nasi & lauk",
-      timeLabel: "Secepatnya",
-      timeChip: true,
-      title: "Nasi telur dadar krispi",
-      desc: "Sambal terasi · Melati B204 · Koki belanja",
-      wage: 15000,
-      tags: ["urgent", "belanja"],
-    },
-    {
-      code: "#MM-209",
-      icon: "ramen_dining",
-      category: "Mie & sup",
-      timeLabel: "19:30 WIB",
-      timeChip: false,
-      title: "Sup ayam jahe hangat",
-      desc: "Tanpa micin · Anggrek A112 · Bahan tersedia",
-      wage: 18000,
-      tags: ["tersedia"],
-    },
-    {
-      code: "#MM-210",
-      icon: "bakery_dining",
-      category: "Camilan",
-      timeLabel: "Secepatnya",
-      timeChip: true,
-      title: "Pisang goreng keju",
-      desc: "Topping cokelat 2 porsi · Melati B308",
-      wage: 12000,
-      tags: ["urgent", "belanja"],
-    },
-    {
-      code: "#MM-211",
-      icon: "lunch_dining",
-      category: "Nasi & lauk",
-      timeLabel: "Secepatnya",
-      timeChip: true,
-      title: "Ayam geprek sambal matah",
-      desc: "Level 3 · Cempaka C105 · Koki belanja",
-      wage: 17000,
-      tags: ["urgent", "belanja"],
-    },
-    {
-      code: "#MM-212",
-      icon: "soup_kitchen",
-      category: "Mie & sup",
-      timeLabel: "20:00 WIB",
-      timeChip: false,
-      title: "Indomie tek-tek kuah pedas",
-      desc: "Tambah telur · Melati B110 · Bahan tersedia",
-      wage: 10000,
-      tags: ["tersedia"],
-    },
-    {
-      code: "#MM-213",
-      icon: "eco",
-      category: "Menu sehat",
-      timeLabel: "20:30 WIB",
-      timeChip: false,
-      title: "Tumis brokoli lada hitam",
-      desc: "Daging sapi · Anggrek A302 · Koki belanja",
-      wage: 20000,
-      tags: ["belanja"],
-    },
-  ];
-
-  const masakanAktif = [
-    {
-      code: "#MM-204",
-      title: "Nasi goreng kampung",
-      location: "#MM-204 · Melati B108",
-      wageLabel: "Rp 15rb",
-      waHref:
-        "https://wa.me/6281234567810?text=Halo%2C%20pesanan%20%23MM-204%20sedang%20aku%20masak%20ya!",
-    },
-    {
-      code: "#MM-201",
-      title: "Tumis kangkung ayam",
-      location: "#MM-201 · Anggrek A205",
-      wageLabel: "Rp 18rb",
-      waHref: "",
-    },
-  ];
 
   const aturanKoki = [
     {
@@ -144,10 +89,10 @@ export function BerandaKoki() {
   const filteredOrders = useMemo(() => {
     if (filter === "all") return orderanTersedia;
     return orderanTersedia.filter((o) => o.tags.includes(filter));
-  }, [filter]);
+  }, [filter, orderanTersedia]);
 
   const handleAmbil = (code: string, title: string) => {
-    setTakenCodes((prev) => (prev.includes(code) ? prev : [...prev, code]));
+    takeRequestAsChef(code, "Daniel");
     showToast(`Orderan ${code} (${title}) diambil! Lanjut cek detail & masak.`);
   };
 
@@ -167,13 +112,13 @@ export function BerandaKoki() {
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 bolt
               </span>
-              {orderanTersedia.length - takenCodes.length} orderan menunggu
+              {orderanTersedia.length} orderan menunggu
             </span>
           </div>
           <h1 className="font-headline text-display-lg-mobile sm:text-display-lg text-on-surface text-balance">
             Ada{" "}
             <span className="relative inline-block text-koki-terracotta">
-              6 orderan
+              {orderanTersedia.length} orderan
               <svg
                 aria-hidden="true"
                 className="absolute left-0 -bottom-2 w-full"
@@ -248,40 +193,49 @@ export function BerandaKoki() {
                 Orderan prioritas
               </span>
               <span className="font-label text-label-sm text-primary-container tabular-nums">
-                Upah tertinggi · 19:30 WIB
+                {priorityOrder ? `Upah tertinggi · ${priorityOrder.timeLabel}` : "Semua diambil"}
               </span>
             </div>
-            <div className="flex items-start gap-gutter-md pt-1">
-              <div className="w-16 h-16 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[34px]" aria-hidden="true">
-                  ramen_dining
-                </span>
-              </div>
-              <div>
-                <h2 className="font-headline text-headline-sm text-surface-container-lowest">
-                  Sup ayam jahe hangat
-                </h2>
-                <p className="font-body text-body-sm text-primary-container/90 mt-1">
-                  Tanpa micin · Asrama Anggrek A112 · Bahan tersedia
-                </p>
-              </div>
-            </div>
-            <div className="bg-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-gutter-sm">
-              <div>
-                <p className="font-label text-label-sm text-primary-container/80">
-                  Upah koki bersih
-                </p>
-                <p className="font-headline text-headline-md text-surface-container-lowest tabular-nums">
-                  Rp 18.000
-                </p>
-              </div>
-              <Link
-                href="/pesanan/konfirmasi?code=%23MM-209"
-                className="px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm whitespace-nowrap hover:brightness-105"
-              >
-                Ambil sekarang
-              </Link>
-            </div>
+            {priorityOrder ? (
+              <>
+                <div className="flex items-start gap-gutter-md pt-1">
+                  <div className="w-16 h-16 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                    <span className="material-symbols-outlined text-[34px]" aria-hidden="true">
+                      {priorityOrder.icon}
+                    </span>
+                  </div>
+                  <div>
+                    <h2 className="font-headline text-headline-sm text-surface-container-lowest">
+                      {priorityOrder.title}
+                    </h2>
+                    <p className="font-body text-body-sm text-primary-container/90 mt-1">
+                      {priorityOrder.deliverTo} · {priorityOrder.bahanMode}
+                    </p>
+                  </div>
+                </div>
+                <div className="bg-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <p className="font-label text-label-sm text-primary-container/80">
+                      Upah koki bersih
+                    </p>
+                    <p className="font-headline text-headline-md text-surface-container-lowest tabular-nums">
+                      {formatRp(priorityOrder.wage)}
+                    </p>
+                  </div>
+                  <Link
+                    href={`/pesanan/konfirmasi?code=${encodeURIComponent(priorityOrder.orderCode)}`}
+                    onClick={() => setSelectedOrderCode(priorityOrder.orderCode)}
+                    className="px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm whitespace-nowrap hover:brightness-105"
+                  >
+                    Ambil sekarang
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <p className="font-body text-body-md text-primary-container/90 py-4">
+                Semua orderan tersedia sudah diambil. Cek tab Sedang Dimasak untuk memperbarui progres.
+              </p>
+            )}
             <div className="flex items-center justify-between pt-2 border-t border-white/15 text-primary-container/85 font-body text-body-sm">
               <span className="flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-title-md text-primary" aria-hidden="true">
@@ -331,10 +285,10 @@ export function BerandaKoki() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
           {filteredOrders.map((order) => {
-            const isTaken = takenCodes.includes(order.code);
+            const isUrgent = order.tags.includes("urgent");
             return (
               <article
-                key={order.code}
+                key={order.orderCode}
                 className="card-lift bg-surface-container-lowest border border-outline rounded-3xl p-gutter-md flex flex-col justify-between gap-gutter-md shadow-sm"
               >
                 <div className="flex gap-gutter-md">
@@ -348,7 +302,12 @@ export function BerandaKoki() {
                       <span className="px-2.5 py-0.5 rounded-full bg-surface-container-low font-label text-label-sm">
                         {order.category}
                       </span>
-                      {order.timeChip ? (
+                      {order.requestKind === "chef" && (
+                        <span className="px-2.5 py-0.5 rounded-full bg-koki-espresso text-surface-container-lowest font-label text-label-sm">
+                          Khusus kamu
+                        </span>
+                      )}
+                      {isUrgent ? (
                         <span className="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
                           {order.timeLabel}
                         </span>
@@ -360,7 +319,7 @@ export function BerandaKoki() {
                     </div>
                     <h3 className="font-title text-title-md mt-1.5">{order.title}</h3>
                     <p className="font-body text-body-sm text-on-surface-variant mt-0.5">
-                      {order.desc}
+                      {order.deliverTo} · {order.bahanMode}
                     </p>
                   </div>
                 </div>
@@ -371,22 +330,18 @@ export function BerandaKoki() {
                   </div>
                   <div className="flex items-center gap-gutter-xs">
                     <Link
-                      href={`/pesanan/detail?code=${encodeURIComponent(order.code)}`}
+                      href={`/pesanan/detail?code=${encodeURIComponent(order.orderCode)}`}
+                      onClick={() => setSelectedOrderCode(order.orderCode)}
                       className="px-3 py-2.5 rounded-full border border-outline text-on-surface font-label text-label-sm hover:bg-surface-container-low"
                     >
                       Detail
                     </Link>
                     <button
                       type="button"
-                      disabled={isTaken}
-                      onClick={() => handleAmbil(order.code, order.title)}
-                      className={`px-gutter-md py-2.5 rounded-full font-label text-label-md cursor-pointer ${
-                        isTaken
-                          ? "bg-sage-soft text-secondary"
-                          : "bg-primary text-on-primary hover:brightness-105"
-                      }`}
+                      onClick={() => handleAmbil(order.orderCode, order.title)}
+                      className="px-gutter-md py-2.5 rounded-full font-label text-label-md cursor-pointer bg-primary text-on-primary hover:brightness-105"
                     >
-                      {isTaken ? "Diambil ✓" : "Ambil"}
+                      Ambil
                     </button>
                   </div>
                 </div>
@@ -430,10 +385,13 @@ export function BerandaKoki() {
 
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
             {masakanAktif.map((item) => {
-              const isReady = readyOrders.includes(item.code);
+              const isReady = item.status === "ready";
+              const waHref = `https://wa.me/${item.customerWa}?text=${encodeURIComponent(
+                `Halo ${item.customerName}, pesanan ${item.orderCode} sedang aku masak ya!`
+              )}`;
               return (
                 <article
-                  key={item.code}
+                  key={item.orderCode}
                   className="card-lift bg-surface-container-lowest text-on-surface rounded-3xl p-gutter-md flex flex-col justify-between gap-gutter-md"
                 >
                   <div className="flex items-start justify-between gap-gutter-sm">
@@ -449,11 +407,11 @@ export function BerandaKoki() {
                       </span>
                       <h3 className="font-title text-title-md mt-2">{item.title}</h3>
                       <p className="font-body text-body-sm text-on-surface-variant">
-                        {item.location}
+                        {item.orderCode} · {item.deliverTo}
                       </p>
                     </div>
                     <span className="font-title text-title-md text-koki-terracotta tabular-nums whitespace-nowrap shrink-0">
-                      {item.wageLabel}
+                      {formatRp(item.wage)}
                     </span>
                   </div>
                   <div className="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
@@ -461,8 +419,8 @@ export function BerandaKoki() {
                       <button
                         type="button"
                         onClick={() => {
-                          setReadyOrders((prev) => [...prev, item.code]);
-                          showToast(`Pesanan ${item.code} siap diantar!`);
+                          updateOrderStatus(item.orderCode, "ready");
+                          showToast(`Pesanan ${item.orderCode} siap diantar!`);
                         }}
                         className="flex-1 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer hover:brightness-105"
                       >
@@ -471,32 +429,24 @@ export function BerandaKoki() {
                     ) : (
                       <Link
                         href="/pesanan"
+                        onClick={() => setSelectedOrderCode(item.orderCode)}
                         className="flex-1 py-2.5 rounded-full bg-koki-espresso text-surface-container-lowest font-label text-label-md text-center"
                       >
                         Antar ke kamar
                       </Link>
                     )}
 
-                    {item.waHref ? (
-                      <a
-                        href={item.waHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1 px-4 py-2.5 rounded-full border border-outline font-label text-label-md hover:bg-surface-container-low whitespace-nowrap"
-                      >
-                        <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                          chat
-                        </span>
-                        Chat WA
-                      </a>
-                    ) : (
-                      <Link
-                        href="/pesanan"
-                        className="px-4 py-2.5 rounded-full border border-outline font-label text-label-md hover:bg-surface-container-low"
-                      >
-                        Nota
-                      </Link>
-                    )}
+                    <a
+                      href={waHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1 px-4 py-2.5 rounded-full border border-outline font-label text-label-md hover:bg-surface-container-low whitespace-nowrap"
+                    >
+                      <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                        chat
+                      </span>
+                      Chat WA
+                    </a>
                   </div>
                 </article>
               );

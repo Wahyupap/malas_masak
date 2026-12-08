@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useApp } from "@/components/AppContext";
@@ -9,71 +9,55 @@ import { SafeImg, formatRp } from "@/components/BrandElements";
 function DetailPesananContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const codeParam = searchParams.get("code") || "#MM-208";
+  const codeParam = searchParams.get("code");
   const modeParam = searchParams.get("mode");
-  const chefParam = searchParams.get("chef") || "Daniel";
+  const chefParam = searchParams.get("chef");
 
-  const { roleMode, showToast } = useApp();
+  const {
+    roleMode,
+    showToast,
+    requests,
+    getOrderByCode,
+    cancelRequest,
+    setSelectedOrderCode,
+  } = useApp();
 
-  // Inline dummy data for order details
-  const dummyOrders = [
-    {
-      orderCode: "#MM-208",
-      title: "Nasi telur dadar krispi & sambal terasi",
-      category: "Nasi & lauk",
-      timeLabel: "Secepatnya",
-      dorm: "Asrama Melati",
-      room: "B204",
-      bahanMode: "Koki belanja",
-      notes: "Telur dadar digoreng garing, sambal terasi dipisah, nasi hangat porsi sedang.",
-      wage: 15000,
-      icon: "rice_bowl",
-      customerName: "Salsa",
-      customerInitials: "SA",
-      customerWa: "6281234567810",
-    },
-    {
-      orderCode: "#MM-209",
-      title: "Sup ayam jahe hangat, tanpa micin",
-      category: "Mie & sup",
-      timeLabel: "19:30 WIB",
-      dorm: "Asrama Anggrek",
-      room: "A112",
-      bahanMode: "Bahan tersedia",
-      notes: "Jahe agak banyak untuk hangat di badan, tanpa penyedap rasa tambahan.",
-      wage: 18000,
-      icon: "ramen_dining",
-      customerName: "Rizky",
-      customerInitials: "RZ",
-      customerWa: "6281234567830",
-    },
-    {
-      orderCode: "#MM-210",
-      title: "Pisang goreng keju cokelat 2 porsi",
-      category: "Camilan",
-      timeLabel: "Secepatnya",
-      dorm: "Asrama Melati",
-      room: "B308",
-      bahanMode: "Koki belanja",
-      notes: "Topping cokelat dan keju parut dipisah di wadah kecil.",
-      wage: 12000,
-      icon: "bakery_dining",
-      customerName: "Tari",
-      customerInitials: "TR",
-      customerWa: "6281234567831",
-    },
-  ];
-
-  const activeOrder =
-    dummyOrders.find((o) => o.orderCode === codeParam) || dummyOrders[0];
+  const activeOrder = getOrderByCode(codeParam);
+  const displayChef = chefParam || activeOrder.approvedChef || activeOrder.selectedChef || "Daniel";
 
   const [pemesanTab, setPemesanTab] = useState<"publik" | "tertentu">(
-    modeParam === "tertentu" ? "tertentu" : "publik"
+    modeParam === "tertentu" || activeOrder.requestKind === "chef" ? "tertentu" : "publik"
   );
-  const [kokiTab, setKokiTab] = useState<"publik" | "direct">("publik");
-  const [cancelled, setCancelled] = useState(false);
+  const [kokiTab, setKokiTab] = useState<"publik" | "direct">(
+    activeOrder.requestKind === "chef" ? "direct" : "publik"
+  );
+
+  useEffect(() => {
+    setPemesanTab(
+      modeParam === "tertentu" || activeOrder.requestKind === "chef" ? "tertentu" : "publik"
+    );
+    setKokiTab(activeOrder.requestKind === "chef" ? "direct" : "publik");
+  }, [activeOrder.orderCode, activeOrder.requestKind, modeParam]);
 
   const imgDanielAlt = "/images/chef-daniel.jpg";
+  const isCancelled = activeOrder.status === "cancelled";
+  const isCooking = activeOrder.status === "cooking";
+  const isReady = activeOrder.status === "ready" || activeOrder.status === "delivered";
+  const isCompleted = activeOrder.status === "completed";
+
+  const statusBadgeText = isCancelled
+    ? "Dibatalkan"
+    : isCompleted
+    ? "Selesai"
+    : isReady
+    ? "Siap diantar / tiba"
+    : isCooking
+    ? `Sedang dimasak ${displayChef}`
+    : pemesanTab === "publik"
+    ? "Menunggu persetujuanmu"
+    : `Menunggu konfirmasi ${displayChef}`;
+
+  const orderSwitcherList = requests.slice(0, 5);
 
   if (roleMode === "koki") {
     return (
@@ -125,6 +109,23 @@ function DetailPesananContent() {
           </div>
         </div>
 
+        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          {orderSwitcherList.map((item) => (
+            <Link
+              key={item.orderCode}
+              href={`/pesanan/detail?code=${encodeURIComponent(item.orderCode)}`}
+              onClick={() => setSelectedOrderCode(item.orderCode)}
+              className={`px-3.5 py-1.5 rounded-full border font-label text-label-sm whitespace-nowrap transition-colors ${
+                item.orderCode === activeOrder.orderCode
+                  ? "bg-koki-espresso text-surface-container-lowest border-koki-espresso"
+                  : "bg-surface-container-lowest border-outline text-on-surface-variant hover:bg-surface-container-low"
+              }`}
+            >
+              {item.orderCode} · {item.title}
+            </Link>
+          ))}
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
           <div className="lg:col-span-7 flex flex-col gap-gutter-md">
             <article className="bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
@@ -140,16 +141,24 @@ function DetailPesananContent() {
                       {activeOrder.category}
                     </span>
                     <span className="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
-                      {kokiTab === "publik" ? "Request Terbuka" : "Request Khusus Daniel"}
+                      {kokiTab === "publik" ? "Request Terbuka" : `Request Khusus ${displayChef}`}
                     </span>
                   </div>
                   <h2 className="font-headline text-headline-md mt-2">{activeOrder.title}</h2>
                   <p className="font-body text-body-md text-on-surface-variant mt-1">
-                    {activeOrder.dorm} · Kamar {activeOrder.room} · {activeOrder.timeLabel} ·{" "}
-                    {activeOrder.bahanMode}
+                    {activeOrder.deliverTo} · {activeOrder.timeLabel} · {activeOrder.bahanMode}
                   </p>
                 </div>
               </div>
+
+              {activeOrder.bahanDetail && (
+                <div className="rounded-2xl bg-sage-soft/60 p-gutter-md">
+                  <p className="font-label text-label-sm text-secondary mb-1">
+                    Daftar bahan dari pemesan
+                  </p>
+                  <p className="font-body text-body-md">{activeOrder.bahanDetail}</p>
+                </div>
+              )}
 
               <div className="rounded-2xl bg-surface-container-low p-gutter-md">
                 <p className="font-label text-label-sm text-on-surface-variant mb-1">
@@ -173,6 +182,8 @@ function DetailPesananContent() {
                     </span>
                     {activeOrder.bahanMode === "Koki belanja"
                       ? "Siapkan foto struk/nota belanja untuk klaim ganti biaya bahan"
+                      : activeOrder.bahanMode === "Menu chef"
+                      ? "Gunakan stok bahan menu chef milikmu"
                       : "Bahan sudah disiapkan pemesan"}
                   </li>
                 </ul>
@@ -187,7 +198,7 @@ function DetailPesananContent() {
                 <div>
                   <p className="font-title text-title-md">{activeOrder.customerName}</p>
                   <p className="font-body text-body-sm text-on-surface-variant">
-                    {activeOrder.dorm} · Kamar {activeOrder.room} · 0 Flag
+                    {activeOrder.deliverTo} · 0 Flag
                   </p>
                 </div>
               </div>
@@ -207,6 +218,12 @@ function DetailPesananContent() {
           <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-koki-espresso text-surface-container-lowest rounded-3xl p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
             <h2 className="font-headline text-headline-sm">Estimasi pendapatan</h2>
             <div className="bg-white/10 rounded-2xl p-gutter-md flex flex-col gap-2">
+              {activeOrder.menuSubtotal > 0 && (
+                <div className="flex justify-between font-body text-body-md">
+                  <span>Menu chef ({activeOrder.menuCount || 1} porsi)</span>
+                  <span className="tabular-nums">{formatRp(activeOrder.menuSubtotal)}</span>
+                </div>
+              )}
               <div className="flex justify-between font-body text-body-md">
                 <span>Upah koki bersih</span>
                 <span className="font-headline text-headline-sm text-primary tabular-nums">
@@ -220,6 +237,7 @@ function DetailPesananContent() {
             </div>
             <Link
               href={`/pesanan/konfirmasi?code=${encodeURIComponent(activeOrder.orderCode)}`}
+              onClick={() => setSelectedOrderCode(activeOrder.orderCode)}
               className="w-full py-3.5 rounded-full bg-primary text-on-primary font-headline text-label-lg text-center hover:brightness-105"
             >
               {kokiTab === "publik" ? "Ambil orderan ini" : "Terima pesanan"}
@@ -284,12 +302,30 @@ function DetailPesananContent() {
                 : "text-on-surface-variant"
             }`}
           >
-            Chef Ditentukan ({chefParam})
+            Chef Ditentukan ({displayChef})
           </button>
         </div>
       </div>
 
-      {cancelled && (
+      {/* Quick switcher between orders in AppContext */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        {orderSwitcherList.map((item) => (
+          <Link
+            key={item.orderCode}
+            href={`/pesanan/detail?code=${encodeURIComponent(item.orderCode)}`}
+            onClick={() => setSelectedOrderCode(item.orderCode)}
+            className={`px-3.5 py-1.5 rounded-full border font-label text-label-sm whitespace-nowrap transition-colors ${
+              item.orderCode === activeOrder.orderCode
+                ? "bg-secondary text-on-secondary border-secondary"
+                : "bg-surface-container-lowest border-outline text-on-surface-variant hover:bg-surface-container-low"
+            }`}
+          >
+            {item.orderCode} · {item.title}
+          </Link>
+        ))}
+      </div>
+
+      {isCancelled && (
         <div className="rounded-3xl bg-error-container text-error p-gutter-md font-label text-label-md">
           Pesanan {activeOrder.orderCode} dibatalkan. Dana escrow dikembalikan ke saldo pemesan.
         </div>
@@ -300,15 +336,20 @@ function DetailPesananContent() {
           <article className="bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
             <div className="flex items-start justify-between gap-gutter-sm">
               <div>
-                <span className="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
-                  {pemesanTab === "publik"
-                    ? "Menunggu persetujuanmu"
-                    : `Menunggu konfirmasi ${chefParam}`}
+                <span
+                  className={`px-3 py-1 rounded-full font-label text-label-sm ${
+                    isCancelled
+                      ? "bg-error-container text-error"
+                      : isCooking || isReady || isCompleted
+                      ? "bg-sage-soft text-secondary"
+                      : "bg-primary-container text-on-primary-container"
+                  }`}
+                >
+                  {statusBadgeText}
                 </span>
                 <h2 className="font-headline text-headline-md mt-2">{activeOrder.title}</h2>
                 <p className="font-body text-body-md text-on-surface-variant mt-1">
-                  {activeOrder.dorm} · Kamar {activeOrder.room} · {activeOrder.timeLabel} ·{" "}
-                  {activeOrder.bahanMode}
+                  {activeOrder.deliverTo} · {activeOrder.timeLabel} · {activeOrder.bahanMode}
                 </p>
               </div>
               <span className="w-14 h-14 rounded-2xl bg-primary-container text-primary flex items-center justify-center shrink-0">
@@ -317,6 +358,11 @@ function DetailPesananContent() {
                 </span>
               </span>
             </div>
+            {activeOrder.bahanDetail && (
+              <p className="font-body text-body-md bg-sage-soft/50 rounded-2xl p-gutter-md">
+                <strong>Bahan:</strong> {activeOrder.bahanDetail}
+              </p>
+            )}
             <p className="font-body text-body-md bg-surface-container-low rounded-2xl p-gutter-md">
               <strong>Catatan:</strong> {activeOrder.notes}
             </p>
@@ -326,13 +372,24 @@ function DetailPesananContent() {
             <h3 className="font-title text-title-md mb-gutter-md">Progres request</h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm text-center">
               {[
-                { name: "Request dibuat", active: true },
+                { name: "Request dibuat", active: !isCancelled },
                 {
-                  name: pemesanTab === "publik" ? "3 chef melamar" : `Dikirim ke ${chefParam}`,
-                  active: true,
+                  name:
+                    activeOrder.approvedChef
+                      ? `Chef ${activeOrder.approvedChef}`
+                      : pemesanTab === "publik"
+                      ? `${activeOrder.applicantsCount} chef melamar`
+                      : `Dikirim ke ${displayChef}`,
+                  active: !isCancelled,
                 },
-                { name: "Proses masak", active: false },
-                { name: "Tiba di kamar", active: false },
+                {
+                  name: "Proses masak",
+                  active: isCooking || isReady || isCompleted,
+                },
+                {
+                  name: "Tiba di kamar",
+                  active: isReady || isCompleted,
+                },
               ].map((st, idx) => (
                 <div
                   key={st.name}
@@ -349,18 +406,19 @@ function DetailPesananContent() {
             </div>
           </section>
 
-          {pemesanTab === "publik" ? (
+          {pemesanTab === "publik" && !activeOrder.approvedChef ? (
             <section className="bg-sage-soft border border-secondary/30 rounded-3xl p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
               <div>
                 <h3 className="font-title text-title-lg text-on-secondary-container">
-                  3 koki sudah melamar untuk masak!
+                  {activeOrder.applicantsCount} koki sudah melamar untuk masak!
                 </h3>
                 <p className="font-body text-body-sm text-on-surface-variant">
                   Daniel, Raka, dan Nadia siap memasak pesananmu sekarang.
                 </p>
               </div>
               <Link
-                href="/pesanan/approve-chef"
+                href={`/pesanan/approve-chef?code=${encodeURIComponent(activeOrder.orderCode)}`}
+                onClick={() => setSelectedOrderCode(activeOrder.orderCode)}
                 className="px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-headline text-label-md shadow-sm whitespace-nowrap"
               >
                 Pilih & Approve Chef
@@ -371,14 +429,16 @@ function DetailPesananContent() {
               <div className="flex items-center gap-gutter-sm">
                 <SafeImg
                   src={imgDanielAlt}
-                  alt={`Foto ${chefParam}`}
-                  fallbackText={chefParam.slice(0, 2).toUpperCase()}
+                  alt={`Foto ${displayChef}`}
+                  fallbackText={displayChef.slice(0, 2).toUpperCase()}
                   className="w-12 h-12 rounded-full object-cover border border-secondary"
                 />
                 <div>
-                  <p className="font-title text-title-md">Chef {chefParam}</p>
+                  <p className="font-title text-title-md">Chef {displayChef}</p>
                   <p className="font-body text-body-sm text-on-surface-variant">
-                    4.9 ★ · Spesialis Nasi & tumisan
+                    {activeOrder.approvedChef
+                      ? `Sedang diproses${activeOrder.eta ? ` · Estimasi ${activeOrder.eta}` : ""}`
+                      : "4.9 ★ · Spesialis Nasi & tumisan"}
                   </p>
                 </div>
               </div>
@@ -397,17 +457,23 @@ function DetailPesananContent() {
         <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-secondary-container text-on-secondary-container rounded-3xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
           <h2 className="font-headline text-headline-sm">Ringkasan biaya</h2>
           <div className="bg-white/30 rounded-2xl p-gutter-md flex flex-col gap-1.5 font-body text-body-md">
+            {activeOrder.menuSubtotal > 0 && (
+              <div className="flex justify-between">
+                <span>Menu chef ({activeOrder.menuCount || 1} porsi)</span>
+                <span className="tabular-nums">{formatRp(activeOrder.menuSubtotal)}</span>
+              </div>
+            )}
             <div className="flex justify-between">
               <span>Upah koki</span>
               <span className="tabular-nums">{formatRp(activeOrder.wage)}</span>
             </div>
             <div className="flex justify-between">
               <span>Pajak unggah request</span>
-              <span className="tabular-nums">Rp 500</span>
+              <span className="tabular-nums">{formatRp(activeOrder.taxFee)}</span>
             </div>
             <div className="flex justify-between pt-1.5 border-t border-secondary/30 font-title text-title-md">
               <span>Total ditahan escrow</span>
-              <span className="tabular-nums">{formatRp(activeOrder.wage + 500)}</span>
+              <span className="tabular-nums">{formatRp(activeOrder.total)}</span>
             </div>
           </div>
           <div className="flex flex-col gap-gutter-xs">
@@ -415,17 +481,18 @@ function DetailPesananContent() {
               href="/buat-request"
               className="w-full py-3 rounded-full bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container-low text-center"
             >
-              Ubah detail request
+              Buat request baru
             </Link>
             <button
               type="button"
+              disabled={isCancelled || isCompleted}
               onClick={() => {
-                setCancelled(true);
+                cancelRequest(activeOrder.orderCode);
                 showToast(`Pesanan ${activeOrder.orderCode} dibatalkan.`);
               }}
-              className="w-full py-3 rounded-full border border-error/40 text-error bg-surface-container-lowest/70 font-label text-label-md hover:bg-error-container cursor-pointer"
+              className="w-full py-3 rounded-full border border-error/40 text-error bg-surface-container-lowest/70 font-label text-label-md hover:bg-error-container disabled:opacity-45 cursor-pointer"
             >
-              Batalkan pesanan
+              {isCancelled ? "Pesanan sudah dibatalkan" : "Batalkan pesanan"}
             </button>
           </div>
         </aside>
