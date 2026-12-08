@@ -64,21 +64,21 @@ function ApproveChefContent() {
   ];
 
   return (
-    <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-gutter-xl pb-gutter-xl">
+    <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-5 sm:pt-gutter-xl pb-gutter-xl">
       <div className="flex items-center justify-between gap-gutter-md flex-wrap">
-        <div className="flex items-center gap-gutter-md">
+        <div className="flex items-start sm:items-center gap-gutter-md">
           <Link
             href={`/pesanan/detail?code=${encodeURIComponent(order.orderCode)}`}
             aria-label="Kembali"
-            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low shrink-0"
           >
             <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
               arrow_back
             </span>
           </Link>
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-gutter-xs flex-wrap">
-              <h1 className="font-headline text-headline-lg">Pilih & Approve Chef</h1>
+              <h1 className="font-headline text-headline-md sm:text-headline-lg">Pilih & Approve Chef</h1>
               <span className="px-3 py-1 rounded-full bg-sage-soft text-secondary font-label text-label-sm">
                 {order.orderCode} · {order.requestKind === "publik" ? "Publik" : "Chef"}
               </span>
@@ -91,9 +91,9 @@ function ApproveChefContent() {
       </div>
 
       {approvedChef && (
-        <div className="rounded-3xl bg-sage-soft border border-secondary p-gutter-md flex items-center justify-between gap-gutter-md flex-wrap">
-          <div className="flex items-center gap-gutter-sm">
-            <span className="material-symbols-outlined text-secondary text-[28px]" aria-hidden="true">
+        <div className="rounded-3xl bg-sage-soft border border-secondary p-4 sm:p-gutter-md flex items-center justify-between gap-gutter-md flex-wrap">
+          <div className="flex items-center gap-gutter-sm min-w-0">
+            <span className="material-symbols-outlined text-secondary text-[28px] shrink-0" aria-hidden="true">
               check_circle
             </span>
             <div>
@@ -108,7 +108,7 @@ function ApproveChefContent() {
           <Link
             href="/pesanan"
             onClick={() => setSelectedOrderCode(order.orderCode)}
-            className="px-gutter-md py-2 rounded-full bg-secondary text-on-secondary font-label text-label-sm"
+            className="w-full sm:w-auto text-center px-gutter-md py-2.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm"
           >
             Lihat Pesanan Aktif
           </Link>
@@ -152,7 +152,7 @@ function ApproveChefContent() {
                       <p className="font-body text-body-sm text-on-surface-variant">
                         {chef.dorm} · {chef.specialty}
                       </p>
-                      <div className="flex items-center gap-3 mt-1 font-label text-label-sm text-secondary tabular-nums">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 font-label text-label-sm text-secondary tabular-nums">
                         <span>{chef.rating.toFixed(1)} ★</span>
                         <span>· {chef.completed} selesai</span>
                         <span>· Estimasi {chef.eta}</span>
@@ -165,7 +165,7 @@ function ApproveChefContent() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-outline font-label text-label-sm text-secondary hover:bg-sage-soft"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-outline font-label text-label-sm text-secondary hover:bg-sage-soft whitespace-nowrap"
                   >
                     <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
                       chat
@@ -176,7 +176,7 @@ function ApproveChefContent() {
                 <p className="font-body text-body-md bg-surface-container-low rounded-2xl p-3">
                   &ldquo;{chef.pitch}&rdquo;
                 </p>
-                <div className="flex items-center justify-end gap-gutter-sm pt-2 border-t border-outline-variant">
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-end gap-gutter-sm pt-2 border-t border-outline-variant">
                   <button
                     type="button"
                     disabled={Boolean(approvedChef) || isRejected}
@@ -193,7 +193,7 @@ function ApproveChefContent() {
                       setSelectedOrderCode(order.orderCode);
                       showToast(`Chef ${chef.name} disetujui untuk memasak ${order.orderCode}!`);
                     }}
-                    className="px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm disabled:opacity-50 cursor-pointer"
+                    className="flex-1 sm:flex-initial text-center px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm disabled:opacity-50 cursor-pointer"
                   >
                     {isApproved ? "Chef Dipilih ✓" : "Approve Chef Ini"}
                   </button>
@@ -203,7 +203,7 @@ function ApproveChefContent() {
           })}
         </section>
 
-        <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-secondary-container text-on-secondary-container rounded-3xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+        <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-secondary-container text-on-secondary-container rounded-3xl p-4 sm:p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
           <h2 className="font-headline text-headline-sm">Status pemilihan chef</h2>
           <div className="bg-white/30 rounded-2xl p-gutter-md flex flex-col gap-2">
             <p className="font-label text-label-sm">Order {order.orderCode}</p>

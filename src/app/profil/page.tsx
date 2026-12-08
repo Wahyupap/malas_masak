@@ -95,9 +95,9 @@ export default function ProfilPage() {
 
   if (roleMode === "koki") {
     return (
-      <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-gutter-xl pb-gutter-xl">
+      <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-5 sm:pt-gutter-xl pb-gutter-xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
-          <aside className="lg:col-span-4 bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <aside className="lg:col-span-4 bg-surface-container-lowest border border-outline rounded-3xl p-4 sm:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
             <div className="flex items-center gap-gutter-md">
               <SafeImg
                 src={imgDanielAlt}
@@ -105,7 +105,7 @@ export default function ProfilPage() {
                 fallbackText="DN"
                 className="w-16 h-16 rounded-full object-cover border-2 border-primary shrink-0"
               />
-              <div>
+              <div className="min-w-0">
                 <span className="inline-block px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-[11px] mb-1">
                   Koki Terverifikasi
                 </span>
@@ -117,8 +117,8 @@ export default function ProfilPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl bg-primary-container/50 p-3 flex items-center justify-between">
-              <div>
+            <div className="rounded-2xl bg-primary-container/50 p-3 flex items-center justify-between gap-2">
+              <div className="min-w-0">
                 <p className="font-label text-label-sm">Mode aktif</p>
                 <p className="font-body text-body-sm text-on-surface-variant">
                   Ganti ke Mode Pemesan
@@ -128,19 +128,21 @@ export default function ProfilPage() {
             </div>
 
             <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-2xl bg-primary-container/60 p-3">
-                <p className="font-headline text-title-lg tabular-nums">240</p>
+              <div className="rounded-2xl bg-primary-container/60 p-2 sm:p-3">
+                <p className="font-headline text-title-md sm:text-title-lg tabular-nums">240</p>
                 <p className="font-label text-[11px] text-on-surface-variant">Poin</p>
               </div>
-              <div className="rounded-2xl bg-primary-container/60 p-3">
-                <p className="font-headline text-title-lg tabular-nums">4.9 ★</p>
+              <div className="rounded-2xl bg-primary-container/60 p-2 sm:p-3">
+                <p className="font-headline text-title-md sm:text-title-lg tabular-nums whitespace-nowrap">
+                  4.9 ★
+                </p>
                 <p className="font-label text-[11px] text-on-surface-variant">Rating</p>
               </div>
-              <div className="rounded-2xl bg-surface-container-low p-3">
-                <p className="font-headline text-title-lg tabular-nums">0</p>
+              <div className="rounded-2xl bg-surface-container-low p-2 sm:p-3">
+                <p className="font-headline text-title-md sm:text-title-lg tabular-nums">0</p>
                 <Link
                   href="/appeal-flag"
-                  className="font-label text-[11px] text-secondary underline"
+                  className="font-label text-[11px] text-secondary underline whitespace-nowrap"
                 >
                   Flag · Appeal
                 </Link>
@@ -230,7 +232,7 @@ export default function ProfilPage() {
           </aside>
 
           <section className="lg:col-span-8 flex flex-col gap-gutter-lg">
-            <div className="bg-koki-espresso text-surface-container-lowest rounded-3xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+            <div className="bg-koki-espresso text-surface-container-lowest rounded-3xl p-4 sm:p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
               <div className="flex items-center justify-between gap-gutter-sm flex-wrap">
                 <h2 className="font-headline text-headline-sm">
                   Pesanan yang sedang dikerjakan
@@ -288,7 +290,7 @@ export default function ProfilPage() {
               </div>
             </div>
 
-            <article className="bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <article className="bg-surface-container-lowest border border-outline rounded-3xl p-4 sm:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
               <h2 className="font-headline text-headline-sm">Ulasan publik</h2>
               <div className="flex flex-col gap-gutter-sm">
                 {chefReviews.map((rev) => (
@@ -296,7 +298,7 @@ export default function ProfilPage() {
                     key={rev.id}
                     className="rounded-2xl bg-surface-container-low/70 border border-outline-variant p-gutter-md flex flex-col gap-1"
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
                       <span className="font-title text-title-md">{rev.reviewer}</span>
                       <span className="font-label text-label-sm text-secondary tabular-nums">
                         {rev.rating.toFixed(1)} ★
@@ -309,7 +311,7 @@ export default function ProfilPage() {
               </div>
             </article>
 
-            <article className="bg-sage-soft border border-secondary/30 rounded-3xl p-gutter-lg flex items-center justify-between gap-gutter-md flex-wrap">
+            <article className="bg-sage-soft border border-secondary/30 rounded-3xl p-4 sm:p-gutter-lg flex items-center justify-between gap-gutter-md flex-wrap">
               <div className="flex items-center gap-gutter-sm">
                 <span
                   className="material-symbols-outlined text-secondary text-[28px]"
@@ -341,14 +343,14 @@ export default function ProfilPage() {
 
   // PROFIL PEMESAN
   return (
-    <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-gutter-xl pb-gutter-xl">
+    <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-5 sm:pt-gutter-xl pb-gutter-xl">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
-        <aside className="lg:col-span-4 bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <aside className="lg:col-span-4 bg-surface-container-lowest border border-outline rounded-3xl p-4 sm:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
           <div className="flex items-center gap-gutter-md">
             <div className="w-16 h-16 rounded-full bg-sage-soft text-secondary font-headline text-headline-md flex items-center justify-center shrink-0">
               SA
             </div>
-            <div>
+            <div className="min-w-0">
               <h1 className="font-headline text-headline-md">Salsa</h1>
               <p className="font-body text-body-sm text-on-surface-variant">
                 NIM 2024103118 · Terverifikasi
@@ -357,8 +359,8 @@ export default function ProfilPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-surface-container-low p-3 flex items-center justify-between">
-            <div>
+          <div className="rounded-2xl bg-surface-container-low p-3 flex items-center justify-between gap-2">
+            <div className="min-w-0">
               <p className="font-label text-label-sm">Mode aktif</p>
               <p className="font-body text-body-sm text-on-surface-variant">Ganti peran akun</p>
             </div>
@@ -366,19 +368,19 @@ export default function ProfilPage() {
           </div>
 
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-2xl bg-sage-soft/70 p-3">
-              <p className="font-headline text-title-lg tabular-nums">12</p>
+            <div className="rounded-2xl bg-sage-soft/70 p-2 sm:p-3">
+              <p className="font-headline text-title-md sm:text-title-lg tabular-nums">12</p>
               <p className="font-label text-[11px] text-on-surface-variant">Pesanan</p>
             </div>
-            <div className="rounded-2xl bg-primary-container/70 p-3">
-              <p className="font-headline text-title-lg tabular-nums">80</p>
+            <div className="rounded-2xl bg-primary-container/70 p-2 sm:p-3">
+              <p className="font-headline text-title-md sm:text-title-lg tabular-nums">80</p>
               <p className="font-label text-[11px] text-on-surface-variant">Poin</p>
             </div>
-            <div className="rounded-2xl bg-surface-container-low p-3">
-              <p className="font-headline text-title-lg tabular-nums">0</p>
+            <div className="rounded-2xl bg-surface-container-low p-2 sm:p-3">
+              <p className="font-headline text-title-md sm:text-title-lg tabular-nums">0</p>
               <Link
                 href="/appeal-flag"
-                className="font-label text-[11px] text-secondary underline"
+                className="font-label text-[11px] text-secondary underline whitespace-nowrap"
               >
                 Flag · Appeal
               </Link>
@@ -453,8 +455,8 @@ export default function ProfilPage() {
         </aside>
 
         <section className="lg:col-span-8 flex flex-col gap-gutter-lg">
-          <div className="bg-secondary-container text-on-secondary-container rounded-3xl p-gutter-lg shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
-            <div>
+          <div className="bg-secondary-container text-on-secondary-container rounded-3xl p-4 sm:p-gutter-lg shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div className="min-w-0">
               <span className="px-3 py-1 rounded-full bg-surface-container-lowest text-on-surface font-label text-label-sm">
                 Pesanan aktif · {pemesanActiveOrder.orderCode}
               </span>
@@ -481,13 +483,13 @@ export default function ProfilPage() {
             <Link
               href={`/pesanan/detail?code=${encodeURIComponent(pemesanActiveOrder.orderCode)}`}
               onClick={() => setSelectedOrderCode(pemesanActiveOrder.orderCode)}
-              className="px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-headline text-label-md shadow-sm whitespace-nowrap"
+              className="w-full sm:w-auto text-center px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-headline text-label-md shadow-sm whitespace-nowrap"
             >
               Lacak
             </Link>
           </div>
 
-          <article className="bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <article className="bg-surface-container-lowest border border-outline rounded-3xl p-4 sm:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
             <h2 className="font-headline text-headline-sm">Riwayat pesanan</h2>
             <div className="flex flex-col gap-gutter-sm">
               {pemesanHistory.map((item) => (
@@ -495,7 +497,7 @@ export default function ProfilPage() {
                   key={item.id}
                   className="rounded-2xl bg-surface-container-low/70 border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md flex-wrap"
                 >
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-title text-title-md">{item.title}</p>
                     <p className="font-body text-body-sm text-on-surface-variant">{item.meta}</p>
                   </div>

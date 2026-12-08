@@ -22,14 +22,14 @@ export function RoleToggleSwitch({
           ? "Mode Koki aktif, klik untuk ganti ke Mode Pemesan"
           : "Mode Pemesan aktif, klik untuk ganti ke Mode Koki"
       }
-      className={`group inline-flex items-center gap-1.5 p-1 pr-2.5 rounded-full border transition-colors duration-state-change cursor-pointer ${
+      className={`group inline-flex items-center gap-1.5 p-0.5 sm:p-1 sm:pr-2.5 rounded-full border transition-colors duration-state-change cursor-pointer shrink-0 ${
         isKoki
           ? "bg-primary-container/80 border-primary/35 hover:border-primary/60"
           : "bg-sage-soft/70 border-secondary/25 hover:border-secondary/50"
       }`}
     >
       <span
-        className={`relative inline-flex items-center w-[68px] h-8 p-1 rounded-full border shadow-inner overflow-hidden shrink-0 ${
+        className={`relative inline-flex items-center w-[52px] sm:w-[68px] h-7 sm:h-8 p-0.5 sm:p-1 rounded-full border shadow-inner overflow-hidden shrink-0 ${
           isKoki
             ? "justify-end bg-koki-espresso border-primary/40"
             : "justify-start bg-sage-soft border-secondary/30"
@@ -38,7 +38,7 @@ export function RoleToggleSwitch({
         {isKoki ? (
           <svg
             aria-hidden="true"
-            className="absolute left-2 top-1.5 w-7 h-5 text-primary-container pointer-events-none"
+            className="absolute left-1.5 sm:left-2 top-1 sm:top-1.5 w-6 sm:w-7 h-5 text-primary-container pointer-events-none"
             viewBox="0 0 28 20"
             fill="currentColor"
           >
@@ -50,7 +50,7 @@ export function RoleToggleSwitch({
         ) : (
           <svg
             aria-hidden="true"
-            className="absolute right-1.5 top-1.5 w-7 h-5 text-surface-container-lowest/90 pointer-events-none"
+            className="absolute right-1 sm:right-1.5 top-1 sm:top-1.5 w-6 sm:w-7 h-5 text-surface-container-lowest/90 pointer-events-none"
             viewBox="0 0 28 20"
             fill="currentColor"
           >
@@ -61,7 +61,7 @@ export function RoleToggleSwitch({
           </svg>
         )}
         <span
-          className={`relative z-10 w-6 h-6 rounded-full shadow-sm flex items-center justify-center transition-transform duration-state-change ${
+          className={`relative z-10 w-5 h-5 sm:w-6 sm:h-6 rounded-full shadow-sm flex items-center justify-center transition-transform duration-state-change ${
             isKoki ? "bg-primary text-on-primary" : "bg-secondary text-on-secondary"
           }`}
         >

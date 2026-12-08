@@ -25,23 +25,25 @@ export default function DaftarChefPage() {
   };
 
   return (
-    <div className="relative z-10 flex-1 flex items-center justify-center px-gutter-md sm:px-gutter-lg py-gutter-xl">
+    <div className="relative z-10 flex-1 flex items-center justify-center px-gutter-md sm:px-gutter-lg py-6 sm:py-gutter-xl">
       <main className="w-full max-w-2xl flex flex-col gap-gutter-lg">
-        <div className="flex items-center gap-gutter-md">
+        <div className="flex items-start sm:items-center gap-gutter-md">
           <Link
             href="/"
             aria-label="Kembali"
-            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low shrink-0"
           >
             <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
               arrow_back
             </span>
           </Link>
-          <div>
+          <div className="min-w-0">
             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-sage-soft text-secondary font-label text-label-sm mb-1">
               Seni Kuliner · Dorm PIB
             </span>
-            <h1 className="font-headline text-headline-lg">Verifikasi Daftar Jadi Chef</h1>
+            <h1 className="font-headline text-headline-md sm:text-headline-lg">
+              Verifikasi Daftar Jadi Chef
+            </h1>
             <p className="font-body text-body-md text-on-surface-variant">
               Lengkapi verifikasi akun mahasiswa dan unggah portofolio masakmu.
             </p>
@@ -49,9 +51,9 @@ export default function DaftarChefPage() {
         </div>
 
         {submitted && (
-          <div className="rounded-3xl bg-sage-soft border border-secondary p-gutter-md flex items-center justify-between gap-gutter-md flex-wrap">
-            <div className="flex items-center gap-gutter-sm">
-              <span className="material-symbols-outlined text-secondary text-[28px]" aria-hidden="true">
+          <div className="rounded-3xl bg-sage-soft border border-secondary p-4 sm:p-gutter-md flex items-center justify-between gap-gutter-md flex-wrap">
+            <div className="flex items-center gap-gutter-sm min-w-0">
+              <span className="material-symbols-outlined text-secondary text-[28px] shrink-0" aria-hidden="true">
                 verified
               </span>
               <div>
@@ -71,7 +73,7 @@ export default function DaftarChefPage() {
                 showToast("Mode Koki dibuka! Selamat memasak di Dorm PIB.");
                 router.push("/");
               }}
-              className="px-gutter-md py-2 rounded-full bg-secondary text-on-secondary font-label text-label-sm cursor-pointer"
+              className="w-full sm:w-auto text-center px-gutter-md py-2.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm cursor-pointer"
             >
               Masuk Mode Koki
             </button>
@@ -83,7 +85,7 @@ export default function DaftarChefPage() {
             e.preventDefault();
             setSubmitted(true);
           }}
-          className="bg-surface-container-lowest border border-outline rounded-[36px] shadow-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md"
+          className="bg-surface-container-lowest border border-outline rounded-3xl sm:rounded-[36px] shadow-xl p-5 sm:p-gutter-xl flex flex-col gap-gutter-md"
         >
           <label className="flex flex-col gap-gutter-xs">
             <span className="font-label text-label-md">Konfirmasi Email Kampus</span>

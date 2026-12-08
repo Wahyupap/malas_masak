@@ -97,9 +97,9 @@ export function BerandaKoki() {
   };
 
   return (
-    <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-[56px] pt-gutter-xl pb-gutter-xl">
+    <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-10 sm:gap-[56px] pt-5 sm:pt-gutter-xl pb-gutter-xl">
       {/* HERO */}
-      <section id="beranda" className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <section id="beranda" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-gutter-xl items-center">
         <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
           <div className="flex flex-wrap items-center gap-gutter-sm">
             <span className="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-koki-espresso text-surface-container-lowest font-label text-label-sm">
@@ -181,11 +181,11 @@ export function BerandaKoki() {
         {/* Priority Order Spotlight */}
         <div className="lg:col-span-5 relative">
           <div
-            className="absolute inset-0 translate-x-3 translate-y-3 bg-primary/25 blob-photo"
+            className="absolute inset-0 translate-x-2 translate-y-2 sm:translate-x-3 sm:translate-y-3 bg-primary/25 blob-photo"
             aria-hidden="true"
           />
-          <div className="relative bg-koki-espresso text-surface-container-lowest rounded-3xl p-gutter-lg shadow-xl flex flex-col gap-gutter-md border border-koki-espresso">
-            <div className="flex items-center justify-between gap-gutter-sm">
+          <div className="relative bg-koki-espresso text-surface-container-lowest rounded-3xl p-4 sm:p-gutter-lg shadow-xl flex flex-col gap-gutter-md border border-koki-espresso">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                   local_fire_department
@@ -199,12 +199,12 @@ export function BerandaKoki() {
             {priorityOrder ? (
               <>
                 <div className="flex items-start gap-gutter-md pt-1">
-                  <div className="w-16 h-16 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-                    <span className="material-symbols-outlined text-[34px]" aria-hidden="true">
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                    <span className="material-symbols-outlined text-[30px] sm:text-[34px]" aria-hidden="true">
                       {priorityOrder.icon}
                     </span>
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h2 className="font-headline text-headline-sm text-surface-container-lowest">
                       {priorityOrder.title}
                     </h2>
@@ -213,7 +213,7 @@ export function BerandaKoki() {
                     </p>
                   </div>
                 </div>
-                <div className="bg-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-gutter-sm">
+                <div className="bg-white/10 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
                   <div>
                     <p className="font-label text-label-sm text-primary-container/80">
                       Upah koki bersih
@@ -225,7 +225,7 @@ export function BerandaKoki() {
                   <Link
                     href={`/pesanan/konfirmasi?code=${encodeURIComponent(priorityOrder.orderCode)}`}
                     onClick={() => setSelectedOrderCode(priorityOrder.orderCode)}
-                    className="px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm whitespace-nowrap hover:brightness-105"
+                    className="w-full sm:w-auto text-center px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm whitespace-nowrap hover:brightness-105"
                   >
                     Ambil sekarang
                   </Link>
@@ -236,7 +236,7 @@ export function BerandaKoki() {
                 Semua orderan tersedia sudah diambil. Cek tab Sedang Dimasak untuk memperbarui progres.
               </p>
             )}
-            <div className="flex items-center justify-between pt-2 border-t border-white/15 text-primary-container/85 font-body text-body-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/15 text-primary-container/85 font-body text-body-sm">
               <span className="flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-title-md text-primary" aria-hidden="true">
                   lock
@@ -354,7 +354,7 @@ export function BerandaKoki() {
       {/* MASAKAN AKTIF KAMU */}
       <section
         id="masakan-aktif"
-        className="relative bg-koki-espresso text-surface-container-lowest rounded-3xl p-gutter-lg lg:p-gutter-xl shadow-lg overflow-hidden"
+        className="relative bg-koki-espresso text-surface-container-lowest rounded-3xl p-4 sm:p-gutter-lg lg:p-gutter-xl shadow-lg overflow-hidden"
       >
         <svg
           aria-hidden="true"
@@ -458,22 +458,22 @@ export function BerandaKoki() {
       {/* ALUR KERJA & KEAMANAN KOKI */}
       <section
         id="alur-koki"
-        className="bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-center shadow-sm"
+        className="bg-surface-container-lowest border border-outline rounded-3xl p-4 sm:p-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-center shadow-sm"
       >
         <div className="flex flex-col gap-gutter-sm">
           <h2 className="font-headline text-headline-sm">Aturan main Mode Koki</h2>
           <ul className="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
             {aturanKoki.map((rule) => (
-              <li key={rule.text} className="flex items-center gap-gutter-sm">
-                <span className="material-symbols-outlined text-koki-terracotta" aria-hidden="true">
+              <li key={rule.text} className="flex items-start sm:items-center gap-gutter-sm">
+                <span className="material-symbols-outlined text-koki-terracotta shrink-0" aria-hidden="true">
                   {rule.icon}
                 </span>
-                {rule.text}
+                <span>{rule.text}</span>
               </li>
             ))}
           </ul>
         </div>
-        <div id="profil" className="rounded-3xl bg-primary-container p-gutter-lg flex flex-col gap-gutter-sm">
+        <div id="profil" className="rounded-3xl bg-primary-container p-4 sm:p-gutter-lg flex flex-col gap-gutter-sm">
           <p className="font-title text-title-lg text-on-primary-container">Mau istirahat dulu?</p>
           <p className="font-body text-body-sm text-on-primary-container/80 text-balance">
             Kamu bisa mematikan status Siap Masak atau kembali ke Mode Pemesan kapan saja.
@@ -482,14 +482,14 @@ export function BerandaKoki() {
             <button
               type="button"
               onClick={toggleChefReady}
-              className="flex-1 px-gutter-md py-3 rounded-full bg-koki-espresso text-surface-container-lowest font-label text-label-md whitespace-nowrap cursor-pointer"
+              className="flex-1 px-gutter-md py-3 rounded-full bg-koki-espresso text-surface-container-lowest font-label text-label-md sm:whitespace-nowrap text-center cursor-pointer"
             >
               {chefReady ? "Nonaktifkan status koki" : "Aktifkan status koki"}
             </button>
             <button
               type="button"
               onClick={toggleRole}
-              className="px-gutter-md py-3 rounded-full bg-surface-container-lowest border border-outline font-label text-label-md whitespace-nowrap cursor-pointer"
+              className="px-gutter-md py-3 rounded-full bg-surface-container-lowest border border-outline font-label text-label-md sm:whitespace-nowrap text-center cursor-pointer"
             >
               Ke Mode Pemesan
             </button>

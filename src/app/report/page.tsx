@@ -46,19 +46,19 @@ function ReportContent() {
   };
 
   return (
-    <main className="relative z-10 flex-1 w-full max-w-3xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col gap-gutter-lg pt-gutter-xl pb-gutter-xl">
+    <main className="relative z-10 flex-1 w-full max-w-3xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col gap-gutter-lg pt-5 sm:pt-gutter-xl pb-gutter-xl">
       <div className="flex items-center gap-gutter-md">
         <Link
           href="/pesanan"
           aria-label="Kembali"
-          className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low"
+          className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low shrink-0"
         >
           <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
             arrow_back
           </span>
         </Link>
-        <div>
-          <h1 className="font-headline text-headline-lg">Report Pelanggaran</h1>
+        <div className="min-w-0">
+          <h1 className="font-headline text-headline-md sm:text-headline-lg">Report Pelanggaran</h1>
           <p className="font-body text-body-md text-on-surface-variant">
             Laporanmu ditangani langsung oleh pengurus komunitas Seni Kuliner & Dorm PIB.
           </p>
@@ -66,8 +66,8 @@ function ReportContent() {
       </div>
 
       {submitted && (
-        <div className="rounded-3xl bg-sage-soft border border-secondary p-gutter-md flex items-center gap-gutter-sm">
-          <span className="material-symbols-outlined text-secondary" aria-hidden="true">
+        <div className="rounded-3xl bg-sage-soft border border-secondary p-4 sm:p-gutter-md flex items-center gap-gutter-sm">
+          <span className="material-symbols-outlined text-secondary shrink-0" aria-hidden="true">
             verified_user
           </span>
           <p className="font-label text-label-md text-on-secondary-container">
@@ -82,7 +82,7 @@ function ReportContent() {
           setSubmitted(true);
           showToast("Laporan pelanggaran berhasil dikirim (#RPT-882).");
         }}
-        className="bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md"
+        className="bg-surface-container-lowest border border-outline rounded-3xl p-4 sm:p-gutter-lg shadow-sm flex flex-col gap-gutter-md"
       >
         <div className="grid grid-cols-2 gap-1 p-1 rounded-full bg-surface-container-low border border-outline">
           <button

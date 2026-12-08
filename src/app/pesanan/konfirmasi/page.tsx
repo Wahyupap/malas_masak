@@ -20,20 +20,20 @@ function KonfirmasiContent() {
   const [statusBanner, setStatusBanner] = useState<string | null>(null);
 
   return (
-    <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-gutter-xl pb-gutter-xl">
+    <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-5 sm:pt-gutter-xl pb-gutter-xl">
       <div className="flex items-center justify-between gap-gutter-md flex-wrap">
-        <div className="flex items-center gap-gutter-md">
+        <div className="flex items-center gap-gutter-md min-w-0">
           <Link
             href={`/pesanan/detail?code=${encodeURIComponent(request.orderCode)}`}
             aria-label="Kembali"
-            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low shrink-0"
           >
             <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
               arrow_back
             </span>
           </Link>
-          <div>
-            <h1 className="font-headline text-headline-lg">
+          <div className="min-w-0">
+            <h1 className="font-headline text-headline-md sm:text-headline-lg">
               Konfirmasi Pesanan {request.orderCode}
             </h1>
             <p className="font-body text-body-md text-on-surface-variant">
@@ -50,12 +50,12 @@ function KonfirmasiContent() {
       </div>
 
       {statusBanner && (
-        <div className="rounded-3xl bg-sage-soft border border-secondary p-gutter-md flex items-center justify-between gap-gutter-md flex-wrap">
+        <div className="rounded-3xl bg-sage-soft border border-secondary p-4 sm:p-gutter-md flex items-center justify-between gap-gutter-md flex-wrap">
           <p className="font-title text-title-md text-on-secondary-container">{statusBanner}</p>
           <Link
             href="/pesanan"
             onClick={() => setSelectedOrderCode(request.orderCode)}
-            className="px-gutter-md py-2 rounded-full bg-secondary text-on-secondary font-label text-label-sm"
+            className="w-full sm:w-auto text-center px-gutter-md py-2.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm"
           >
             Masuk ke Orderan Aktif
           </Link>
@@ -64,7 +64,7 @@ function KonfirmasiContent() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
         <div className="lg:col-span-7 flex flex-col gap-gutter-md">
-          <article className="bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <article className="bg-surface-container-lowest border border-outline rounded-3xl p-4 sm:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
             <h2 className="font-headline text-headline-sm">{request.title}</h2>
             <p className="font-body text-body-md text-on-surface-variant">
               Pemesan: <strong>{request.customerName}</strong> ({request.deliverTo})
@@ -89,7 +89,7 @@ function KonfirmasiContent() {
           </article>
         </div>
 
-        <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-koki-espresso text-surface-container-lowest rounded-3xl p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+        <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-koki-espresso text-surface-container-lowest rounded-3xl p-4 sm:p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
           <h2 className="font-headline text-headline-sm">Konfirmasi mulai masak</h2>
           <label className="flex flex-col gap-1.5">
             <span className="font-label text-label-sm text-primary-container">

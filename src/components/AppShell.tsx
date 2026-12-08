@@ -49,14 +49,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (isAuthStandalone) {
     return (
-      <div className="relative min-h-screen flex flex-col bg-[#B9C6BA]/40 overflow-x-hidden">
+      <div className="relative min-h-screen flex flex-col bg-[#B9C6BA]/40 overflow-x-clip">
         <OrganicBackground roleMode={roleMode} />
         {children}
         {toastMessage && (
           <div
             role="status"
             aria-live="polite"
-            className="fixed bottom-6 right-6 z-50 max-w-sm bg-koki-espresso text-surface-container-lowest px-4 py-3 rounded-2xl shadow-xl border border-primary/40 flex items-center gap-3"
+            className="fixed bottom-4 inset-x-3 sm:inset-x-auto sm:bottom-6 sm:right-6 z-50 sm:max-w-sm bg-koki-espresso text-surface-container-lowest px-4 py-3 rounded-2xl shadow-xl border border-primary/40 flex items-center gap-3"
           >
             <span className="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">
               check_circle
@@ -79,25 +79,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className={`relative min-h-screen flex flex-col pb-24 lg:pb-0 ${wrapperBg}`}>
+    <div className={`relative min-h-screen flex flex-col pb-20 lg:pb-0 overflow-x-clip ${wrapperBg}`}>
       <OrganicBackground roleMode={roleMode} />
 
-      <header className="sticky top-3 z-30 px-gutter-md sm:px-gutter-lg">
+      <header className="sticky top-2 sm:top-3 z-30 px-3 sm:px-gutter-lg">
         <div
-          className={`max-w-6xl mx-auto backdrop-blur border rounded-full shadow-sm pl-3 pr-3 py-2 flex items-center justify-between gap-gutter-md ${
+          className={`max-w-6xl mx-auto backdrop-blur border rounded-full shadow-sm pl-2 pr-2 sm:pl-3 sm:pr-3 py-1.5 sm:py-2 flex items-center justify-between gap-2 sm:gap-gutter-md ${
             isKoki
               ? "bg-surface-container-lowest/95 border-primary/30"
               : "bg-surface-container-lowest/90 border-outline"
           }`}
         >
-          <Link href="/" className="flex items-center gap-gutter-sm text-left">
-            <div className="w-10 h-10 rounded-full bg-surface-container-low border border-outline flex items-center justify-center shrink-0">
+          <Link href="/" className="flex items-center gap-1.5 sm:gap-gutter-sm text-left min-w-0">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-surface-container-low border border-outline flex items-center justify-center shrink-0">
               <BrandPotIcon />
             </div>
-            <div className="flex items-center gap-gutter-sm">
-              <span className="font-headline text-headline-sm">malas masak</span>
+            <div className="flex items-center gap-gutter-sm min-w-0">
+              <span className="font-headline text-[15px] sm:text-headline-sm whitespace-nowrap">
+                malas masak
+              </span>
               {isKoki && (
-                <span className="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                <span className="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap">
                   Mode Koki
                 </span>
               )}
@@ -174,7 +176,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </nav>
           )}
 
-          <div className="flex items-center gap-gutter-sm">
+          <div className="flex items-center gap-1.5 sm:gap-gutter-sm shrink-0">
             <RoleToggleSwitch roleMode={roleMode} onToggle={toggleRole} />
             <div
               className={`hidden md:flex items-center gap-gutter-xs px-3 py-1.5 rounded-full ${
@@ -192,14 +194,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={toggleChefReady}
-                className={`inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full font-label text-label-md shadow-sm whitespace-nowrap cursor-pointer transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-2.5 sm:px-gutter-md py-1.5 sm:py-2 rounded-full font-label text-xs sm:text-label-md shadow-sm whitespace-nowrap cursor-pointer transition-colors ${
                   chefReady
                     ? "bg-primary text-on-primary"
                     : "bg-surface-container-low text-on-surface-variant border border-outline"
                 }`}
               >
                 <span
-                  className={`w-2 h-2 rounded-full ${
+                  className={`w-2 h-2 rounded-full shrink-0 ${
                     chefReady ? "bg-koki-espresso animate-pulse" : "bg-on-surface-variant"
                   }`}
                   aria-hidden="true"
@@ -209,7 +211,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             ) : (
               <Link
                 href="/buat-request"
-                className="px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm whitespace-nowrap hover:brightness-105"
+                className="px-2.5 sm:px-gutter-md py-1.5 sm:py-2 rounded-full bg-primary text-on-primary font-label text-xs sm:text-label-md shadow-sm whitespace-nowrap hover:brightness-105"
               >
                 Minta masakin
               </Link>
@@ -237,7 +239,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <nav
         aria-label="Navigasi bawah"
-        className={`lg:hidden fixed bottom-3 inset-x-3 z-30 bg-surface-container-lowest/95 backdrop-blur border rounded-full shadow-lg overflow-hidden ${
+        className={`lg:hidden fixed bottom-2 inset-x-2.5 sm:bottom-3 sm:inset-x-3 z-30 bg-surface-container-lowest/95 backdrop-blur border rounded-full shadow-lg overflow-hidden ${
           isKoki ? "border-primary/30" : "border-outline"
         }`}
       >
@@ -245,31 +247,31 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="grid grid-cols-3">
             <Link
               href="/"
-              className={`py-3 flex items-center justify-center gap-gutter-xs font-label text-label-md ${
+              className={`min-h-[48px] py-2 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-gutter-xs font-label text-[11px] sm:text-label-md ${
                 pathname === "/" ? "bg-koki-espresso text-surface-container-lowest" : ""
               }`}
             >
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              <span className="material-symbols-outlined text-[20px] sm:text-title-md" aria-hidden="true">
                 skillet
               </span>
-              Orderan
+              <span>Orderan</span>
             </Link>
             <Link
               href="/pesanan"
-              className={`py-3 flex items-center justify-center gap-gutter-xs font-label text-label-md ${
+              className={`min-h-[48px] py-2 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-gutter-xs font-label text-[11px] sm:text-label-md ${
                 pathname.startsWith("/pesanan")
                   ? "bg-koki-espresso text-surface-container-lowest"
                   : ""
               }`}
             >
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              <span className="material-symbols-outlined text-[20px] sm:text-title-md" aria-hidden="true">
                 receipt_long
               </span>
-              Dimasak
+              <span>Dimasak</span>
             </Link>
             <Link
               href="/profil"
-              className={`py-3 flex items-center justify-center gap-gutter-xs font-label text-label-md ${
+              className={`min-h-[48px] py-2 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-gutter-xs font-label text-[11px] sm:text-label-md ${
                 pathname === "/profil" ? "bg-koki-espresso text-surface-container-lowest" : ""
               }`}
             >
@@ -279,43 +281,54 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 fallbackText="DN"
                 className="w-5 h-5 rounded-full object-cover border border-primary/40 shrink-0"
               />
-              Daniel
+              <span>Daniel</span>
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-3">
+          <div className="grid grid-cols-4">
             <Link
               href="/"
-              className={`py-3 flex items-center justify-center gap-gutter-xs font-label text-label-md ${
+              className={`min-h-[48px] py-2 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-gutter-xs font-label text-[11px] sm:text-label-md ${
                 pathname === "/" ? "bg-secondary text-on-secondary" : ""
               }`}
             >
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              <span className="material-symbols-outlined text-[20px] sm:text-title-md" aria-hidden="true">
                 home
               </span>
-              Beranda
+              <span>Beranda</span>
+            </Link>
+            <Link
+              href="/koki"
+              className={`min-h-[48px] py-2 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-gutter-xs font-label text-[11px] sm:text-label-md ${
+                pathname === "/koki" ? "bg-secondary text-on-secondary" : ""
+              }`}
+            >
+              <span className="material-symbols-outlined text-[20px] sm:text-title-md" aria-hidden="true">
+                restaurant_menu
+              </span>
+              <span>Koki</span>
             </Link>
             <Link
               href="/pesanan"
-              className={`py-3 flex items-center justify-center gap-gutter-xs font-label text-label-md ${
+              className={`min-h-[48px] py-2 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-gutter-xs font-label text-[11px] sm:text-label-md ${
                 pathname.startsWith("/pesanan") ? "bg-secondary text-on-secondary" : ""
               }`}
             >
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              <span className="material-symbols-outlined text-[20px] sm:text-title-md" aria-hidden="true">
                 receipt_long
               </span>
-              Pesanan
+              <span>Pesanan</span>
             </Link>
             <Link
               href="/profil"
-              className={`py-3 flex items-center justify-center gap-gutter-xs font-label text-label-md ${
+              className={`min-h-[48px] py-2 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-gutter-xs font-label text-[11px] sm:text-label-md ${
                 pathname === "/profil" ? "bg-secondary text-on-secondary" : ""
               }`}
             >
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              <span className="material-symbols-outlined text-[20px] sm:text-title-md" aria-hidden="true">
                 person
               </span>
-              Profil
+              <span>Profil</span>
             </Link>
           </div>
         )}
@@ -325,7 +338,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-50 max-w-sm bg-koki-espresso text-surface-container-lowest px-4 py-3 rounded-2xl shadow-xl border border-primary/40 flex items-center gap-3"
+          className="fixed bottom-20 inset-x-3 sm:inset-x-auto lg:bottom-6 sm:right-6 z-50 sm:max-w-sm bg-koki-espresso text-surface-container-lowest px-4 py-3 rounded-2xl shadow-xl border border-primary/40 flex items-center gap-3"
         >
           <span className="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">
             check_circle

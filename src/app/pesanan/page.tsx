@@ -73,20 +73,20 @@ export default function PesananPage() {
     ];
 
     return (
-      <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-gutter-xl pb-gutter-xl">
+      <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-5 sm:pt-gutter-xl pb-gutter-xl">
         <div className="flex items-center justify-between gap-gutter-md flex-wrap">
-          <div className="flex items-center gap-gutter-md">
+          <div className="flex items-center gap-gutter-md min-w-0">
             <Link
               href="/"
               aria-label="Kembali"
-              className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low shrink-0"
             >
               <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
                 arrow_back
               </span>
             </Link>
-            <div>
-              <h1 className="font-headline text-headline-lg">
+            <div className="min-w-0">
+              <h1 className="font-headline text-headline-md sm:text-headline-lg">
                 Orderan Aktif {activeKokiOrder.orderCode}
               </h1>
               <p className="font-body text-body-md text-on-surface-variant">
@@ -94,11 +94,11 @@ export default function PesananPage() {
               </p>
             </div>
           </div>
-          <div className="inline-flex p-1 rounded-full bg-surface-container-low border border-outline">
+          <div className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex p-1 rounded-full bg-surface-container-low border border-outline">
             <button
               type="button"
               onClick={() => setSourceTab("menu")}
-              className={`px-4 py-2 rounded-full font-label text-label-sm cursor-pointer ${
+              className={`px-3 sm:px-4 py-2 rounded-full font-label text-xs sm:text-label-sm cursor-pointer truncate ${
                 sourceTab === "menu"
                   ? "bg-koki-espresso text-surface-container-lowest"
                   : "text-on-surface-variant"
@@ -109,7 +109,7 @@ export default function PesananPage() {
             <button
               type="button"
               onClick={() => setSourceTab("bahan")}
-              className={`px-4 py-2 rounded-full font-label text-label-sm cursor-pointer ${
+              className={`px-3 sm:px-4 py-2 rounded-full font-label text-xs sm:text-label-sm cursor-pointer truncate ${
                 sourceTab === "bahan"
                   ? "bg-koki-espresso text-surface-container-lowest"
                   : "text-on-surface-variant"
@@ -141,12 +141,12 @@ export default function PesananPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
           <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
-            <section className="bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <section className="bg-surface-container-lowest border border-outline rounded-3xl p-4 sm:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="font-headline text-headline-sm">Progres memasak</h2>
                 <Link
                   href={`/pesanan/detail?code=${encodeURIComponent(activeKokiOrder.orderCode)}`}
-                  className="font-label text-label-sm text-koki-terracotta underline"
+                  className="font-label text-label-sm text-koki-terracotta underline whitespace-nowrap"
                 >
                   Lihat detail
                 </Link>
@@ -172,7 +172,7 @@ export default function PesananPage() {
                           stepNum
                         )}
                       </div>
-                      <div className="flex-1 flex items-center justify-between border-b border-outline-variant pb-3">
+                      <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-2 border-b border-outline-variant pb-3">
                         <span className="font-title text-title-md">{s.label}</span>
                         <span className="font-body text-body-sm text-on-surface-variant tabular-nums">
                           {s.time}
@@ -183,7 +183,7 @@ export default function PesananPage() {
                 })}
               </ol>
 
-              <div className="flex flex-wrap gap-gutter-sm pt-2">
+              <div className="flex flex-col sm:flex-row gap-gutter-sm pt-2">
                 <button
                   type="button"
                   disabled={kokiStage >= 3}
@@ -191,7 +191,7 @@ export default function PesananPage() {
                     updateOrderStatus(activeKokiOrder.orderCode, "ready");
                     showToast(`Status ${activeKokiOrder.orderCode} diperbarui: Siap diantar.`);
                   }}
-                  className="flex-1 py-3 px-4 rounded-full bg-primary text-on-primary font-label text-label-md disabled:opacity-50 cursor-pointer"
+                  className="w-full sm:flex-1 py-3 px-4 rounded-full bg-primary text-on-primary font-label text-label-md disabled:opacity-50 cursor-pointer"
                 >
                   {kokiStage >= 3 ? "Sudah siap diantar ✓" : "Siap diantar"}
                 </button>
@@ -202,7 +202,7 @@ export default function PesananPage() {
                     updateOrderStatus(activeKokiOrder.orderCode, "delivered");
                     showToast(`Pesanan ${activeKokiOrder.orderCode} ditandai sudah diantar ke kamar!`);
                   }}
-                  className="flex-1 py-3 px-4 rounded-full bg-koki-espresso text-surface-container-lowest font-label text-label-md disabled:opacity-50 cursor-pointer"
+                  className="w-full sm:flex-1 py-3 px-4 rounded-full bg-koki-espresso text-surface-container-lowest font-label text-label-md disabled:opacity-50 cursor-pointer"
                 >
                   {kokiStage >= 4 ? "Sudah diantar ✓" : "Tandai sudah diantar"}
                 </button>
@@ -210,12 +210,12 @@ export default function PesananPage() {
             </section>
 
             {/* PEMESAN CARD */}
-            <section className="bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
-              <div className="flex items-center gap-gutter-md">
+            <section className="bg-surface-container-lowest border border-outline rounded-3xl p-4 sm:p-gutter-lg shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div className="flex items-center gap-gutter-md min-w-0">
                 <div className="w-14 h-14 rounded-full bg-sage-soft text-secondary font-headline text-headline-sm flex items-center justify-center shrink-0">
                   {activeKokiOrder.customerInitials}
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="px-2.5 py-0.5 rounded-full bg-sage-soft text-secondary font-label text-label-sm">
                     Pemesan
                   </span>
@@ -248,7 +248,7 @@ export default function PesananPage() {
               </div>
             </section>
 
-            <article className="bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg shadow-sm">
+            <article className="bg-surface-container-lowest border border-outline rounded-3xl p-4 sm:p-gutter-lg shadow-sm">
               <h3 className="font-title text-title-md mb-2">Catatan pesanan</h3>
               <p className="font-body text-body-md text-on-surface-variant">
                 {sourceTab === "menu"
@@ -259,7 +259,7 @@ export default function PesananPage() {
             </article>
           </div>
 
-          <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-koki-espresso text-surface-container-lowest rounded-3xl p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+          <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-koki-espresso text-surface-container-lowest rounded-3xl p-4 sm:p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
             <h2 className="font-headline text-headline-sm">Yang kamu terima</h2>
             <div className="bg-white/10 rounded-2xl p-gutter-md flex flex-col gap-2 font-body text-body-md">
               {activeKokiOrder.menuSubtotal > 0 && (
@@ -337,20 +337,20 @@ export default function PesananPage() {
   ];
 
   return (
-    <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-gutter-xl pb-gutter-xl">
+    <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-5 sm:pt-gutter-xl pb-gutter-xl">
       <div className="flex items-center justify-between gap-gutter-md flex-wrap">
-        <div className="flex items-center gap-gutter-md">
+        <div className="flex items-center gap-gutter-md min-w-0">
           <Link
             href="/"
             aria-label="Kembali"
-            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low shrink-0"
           >
             <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
               arrow_back
             </span>
           </Link>
-          <div>
-            <h1 className="font-headline text-headline-lg">
+          <div className="min-w-0">
+            <h1 className="font-headline text-headline-md sm:text-headline-lg">
               Pesanan aktif {activePemesanOrder.orderCode}
             </h1>
             <p className="font-body text-body-md text-on-surface-variant">
@@ -360,7 +360,7 @@ export default function PesananPage() {
         </div>
         <Link
           href={`/pesanan/detail?code=${encodeURIComponent(activePemesanOrder.orderCode)}`}
-          className="px-gutter-md py-2.5 rounded-full bg-surface-container-lowest border border-outline font-label text-label-sm hover:bg-surface-container-low"
+          className="w-full sm:w-auto text-center px-gutter-md py-2.5 rounded-full bg-surface-container-lowest border border-outline font-label text-label-sm hover:bg-surface-container-low"
         >
           Lihat detail {activePemesanOrder.orderCode}
         </Link>
@@ -387,7 +387,7 @@ export default function PesananPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
         <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
-          <section className="bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg shadow-sm">
+          <section className="bg-surface-container-lowest border border-outline rounded-3xl p-4 sm:p-gutter-lg shadow-sm">
             <h2 className="font-headline text-headline-sm mb-gutter-md">Status pesanan</h2>
             <ol className="flex flex-col gap-gutter-md">
               {pemesanSteps.map((step, idx) => (
@@ -407,7 +407,7 @@ export default function PesananPage() {
                       idx + 1
                     )}
                   </div>
-                  <div className="flex-1 flex items-center justify-between border-b border-outline-variant pb-3">
+                  <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-2 border-b border-outline-variant pb-3">
                     <span className="font-title text-title-md">{step.label}</span>
                     <span className="font-body text-body-sm text-on-surface-variant tabular-nums">
                       {step.time}
@@ -418,7 +418,7 @@ export default function PesananPage() {
             </ol>
           </section>
 
-          <section className="bg-secondary-container text-on-secondary-container rounded-3xl p-gutter-lg shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <section className="bg-secondary-container text-on-secondary-container rounded-3xl p-4 sm:p-gutter-lg shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
             <div className="flex items-center gap-gutter-md">
               <SafeImg
                 src={chefAvatar}
@@ -473,30 +473,30 @@ export default function PesananPage() {
           </section>
         </div>
 
-        <aside className="lg:col-span-5 bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <aside className="lg:col-span-5 bg-surface-container-lowest border border-outline rounded-3xl p-4 sm:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
           <h2 className="font-headline text-headline-sm">Ringkasan & nota belanja</h2>
           <div className="rounded-2xl bg-surface-container-low p-gutter-md flex flex-col gap-2 font-body text-body-md">
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-2">
               <span>Upah koki</span>
               <span className="tabular-nums">{formatRp(activePemesanOrder.wage)}</span>
             </div>
             {activePemesanOrder.menuSubtotal > 0 && (
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-2">
                 <span>Menu / nota bahan</span>
                 <span className="tabular-nums">{formatRp(activePemesanOrder.menuSubtotal)}</span>
               </div>
             )}
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-2">
               <span>Biaya layanan & pajak</span>
               <span className="tabular-nums">{formatRp(activePemesanOrder.taxFee)}</span>
             </div>
-            <div className="flex justify-between pt-2 border-t border-outline font-title text-title-md">
+            <div className="flex justify-between gap-2 pt-2 border-t border-outline font-title text-title-md">
               <span>Total dibayar</span>
               <span className="tabular-nums">{formatRp(activePemesanOrder.total)}</span>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-outline p-3 flex items-center justify-between">
+          <div className="rounded-2xl border border-outline p-3 flex items-center justify-between gap-2 flex-wrap">
             <div className="flex items-center gap-2">
               <span className="material-symbols-outlined text-secondary" aria-hidden="true">
                 receipt_long

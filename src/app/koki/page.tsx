@@ -104,7 +104,7 @@ export default function DaftarKokiPage() {
   const endNum = Math.min(page * perPage, sortedChefs.length);
 
   return (
-    <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-gutter-xl pb-gutter-xl">
+    <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-5 sm:pt-gutter-xl pb-gutter-xl">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
         <div className="flex items-start gap-gutter-md">
           <Link
@@ -116,14 +116,16 @@ export default function DaftarKokiPage() {
               arrow_back
             </span>
           </Link>
-          <div>
+          <div className="min-w-0">
             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-sage-soft text-secondary font-label text-label-sm mb-2">
               <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
                 verified
               </span>
               {dummyChefs.length} koki siap masak di Dorm PIB
             </span>
-            <h1 className="font-headline text-headline-lg text-on-surface">Daftar Koki Aktif</h1>
+            <h1 className="font-headline text-headline-md sm:text-headline-lg text-on-surface">
+              Daftar Koki Aktif
+            </h1>
             <p className="font-body text-body-md text-on-surface-variant">
               Pilih koki Seni Kuliner favoritmu untuk langsung buat request atau tanya lewat WhatsApp.
             </p>
@@ -159,7 +161,7 @@ export default function DaftarKokiPage() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-body-sm text-on-surface-variant px-1">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-body-sm text-on-surface-variant px-1">
         <span>
           Menampilkan{" "}
           <strong className="text-on-surface">
@@ -237,12 +239,12 @@ export default function DaftarKokiPage() {
         ))}
       </div>
 
-      <div className="flex items-center justify-center gap-gutter-sm pt-gutter-sm">
+      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-gutter-sm pt-gutter-sm">
         <button
           type="button"
           disabled={page <= 1}
           onClick={() => setPage((p) => Math.max(1, p - 1))}
-          className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline font-label text-label-sm disabled:opacity-40 cursor-pointer"
+          className="inline-flex items-center gap-1 px-3 sm:px-4 py-2 rounded-full bg-surface-container-lowest border border-outline font-label text-label-sm disabled:opacity-40 cursor-pointer"
         >
           <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
             chevron_left
@@ -268,7 +270,7 @@ export default function DaftarKokiPage() {
           type="button"
           disabled={page >= totalPages}
           onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-          className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline font-label text-label-sm disabled:opacity-40 cursor-pointer"
+          className="inline-flex items-center gap-1 px-3 sm:px-4 py-2 rounded-full bg-surface-container-lowest border border-outline font-label text-label-sm disabled:opacity-40 cursor-pointer"
         >
           Berikutnya
           <span className="material-symbols-outlined text-[16px]" aria-hidden="true">

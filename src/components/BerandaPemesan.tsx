@@ -94,9 +94,9 @@ export function BerandaPemesan() {
   ];
 
   return (
-    <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-[72px] pt-gutter-xl pb-gutter-xl">
+    <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-10 sm:gap-14 lg:gap-[72px] pt-5 sm:pt-gutter-xl pb-gutter-xl">
       {/* HERO */}
-      <section id="beranda" className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <section id="beranda" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-gutter-xl items-center">
         <div className="lg:col-span-6 flex flex-col gap-gutter-lg">
           <span className="self-start inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-sage-soft text-on-secondary-container font-label text-label-sm">
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -139,12 +139,12 @@ export function BerandaPemesan() {
             </Link>
             <Link
               href="/koki"
-              className="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-4 rounded-full bg-surface-container-lowest border border-outline text-on-surface font-label text-label-md hover:bg-surface-container-low"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3.5 sm:py-4 rounded-full bg-surface-container-lowest border border-outline text-on-surface font-label text-label-md hover:bg-surface-container-low"
             >
               Lihat koki aktif
             </Link>
           </div>
-          <div className="flex flex-wrap gap-gutter-lg pt-gutter-xs">
+          <div className="flex flex-wrap gap-4 sm:gap-gutter-lg pt-gutter-xs">
             {trustBadges.map((item) => (
               <div key={item.icon} className="flex items-center gap-gutter-sm">
                 <span className="w-10 h-10 rounded-full bg-sage-soft text-secondary flex items-center justify-center">
@@ -162,31 +162,31 @@ export function BerandaPemesan() {
           </div>
         </div>
 
-        <div className="lg:col-span-6 relative">
+        <div className="lg:col-span-6 relative pb-4 sm:pb-0">
           <div
-            className="absolute inset-0 translate-x-4 translate-y-4 bg-secondary-container blob-photo"
+            className="absolute inset-0 translate-x-2 translate-y-2 sm:translate-x-4 sm:translate-y-4 bg-secondary-container blob-photo"
             aria-hidden="true"
           />
-          <div className="relative bg-secondary-container p-gutter-sm rounded-[36px] shadow-xl rotate-[1.5deg]">
+          <div className="relative bg-secondary-container p-1.5 sm:p-gutter-sm rounded-[28px] sm:rounded-[36px] shadow-xl rotate-[1deg] sm:rotate-[1.5deg]">
             <SafeImg
               src={heroImage}
               alt="Nasi goreng hangat buatan koki mahasiswa Seni Kuliner"
-              className="w-full aspect-square object-cover rounded-[30px]"
+              className="w-full aspect-square object-cover rounded-[22px] sm:rounded-[30px]"
             />
           </div>
 
           <Link
             href="/pesanan"
-            className="absolute -left-2 sm:-left-8 bottom-10 bg-surface-container-lowest border border-outline rounded-2xl shadow-lg p-3 flex items-center gap-gutter-sm max-w-[250px] hover:bg-surface-container-low"
+            className="absolute left-2 sm:-left-8 bottom-7 sm:bottom-10 bg-surface-container-lowest border border-outline rounded-2xl shadow-lg p-2.5 sm:p-3 flex items-center gap-2 sm:gap-gutter-sm max-w-[205px] sm:max-w-[250px] hover:bg-surface-container-low"
           >
-            <span className="w-11 h-11 rounded-xl bg-primary-container text-primary flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined" aria-hidden="true">
+            <span className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[20px] sm:text-[24px]" aria-hidden="true">
                 local_fire_department
               </span>
             </span>
-            <div>
-              <p className="font-title text-label-md">Sedang dimasak</p>
-              <p className="font-body text-body-sm text-on-surface-variant">
+            <div className="min-w-0">
+              <p className="font-title text-label-sm sm:text-label-md">Sedang dimasak</p>
+              <p className="font-body text-[11px] sm:text-body-sm text-on-surface-variant truncate">
                 {activeCooking
                   ? `Pesanan ${activeCooking.orderCode} · ${activeCooking.timeLabel}`
                   : "Belum ada pesanan aktif"}
@@ -196,25 +196,29 @@ export function BerandaPemesan() {
 
           <Link
             href="/koki"
-            className="absolute -right-1 sm:-right-5 top-8 bg-surface-container-lowest border border-outline rounded-2xl shadow-lg p-3 flex items-center gap-gutter-sm hover:bg-surface-container-low"
+            className="absolute right-2 sm:-right-5 top-3 sm:top-8 bg-surface-container-lowest border border-outline rounded-2xl shadow-lg p-2 sm:p-3 flex items-center gap-2 sm:gap-gutter-sm hover:bg-surface-container-low"
           >
             <SafeImg
               src={heroDanielAvatar}
               alt="Foto Daniel"
               fallbackText="DN"
-              className="w-10 h-10 rounded-full object-cover border-2 border-secondary shrink-0"
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover border-2 border-secondary shrink-0"
             />
             <div>
-              <p className="font-title text-label-md">Daniel</p>
-              <p className="font-label text-label-sm text-secondary">4.9 ★ · 24 pesanan</p>
+              <p className="font-title text-label-sm sm:text-label-md">Daniel</p>
+              <p className="font-label text-[11px] sm:text-label-sm text-secondary whitespace-nowrap">
+                4.9 ★ · 24 pesanan
+              </p>
             </div>
           </Link>
 
-          <div className="absolute right-6 -bottom-4 bg-sage-soft text-on-secondary-container border border-outline rounded-2xl px-3.5 py-2 shadow-md flex items-center gap-gutter-xs">
+          <div className="absolute right-3 sm:right-6 bottom-0 sm:-bottom-4 bg-sage-soft text-on-secondary-container border border-outline rounded-2xl px-3 py-1.5 sm:px-3.5 sm:py-2 shadow-md flex items-center gap-gutter-xs">
             <span className="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">
               verified
             </span>
-            <span className="font-label text-label-sm">100% Masakan Kampus</span>
+            <span className="font-label text-[11px] sm:text-label-sm whitespace-nowrap">
+              100% Masakan Kampus
+            </span>
           </div>
         </div>
       </section>
@@ -265,7 +269,7 @@ export function BerandaPemesan() {
       {/* KOKI AKTIF */}
       <section
         id="koki"
-        className="relative bg-secondary-container text-on-secondary-container rounded-[40px] p-gutter-lg lg:p-gutter-xl shadow-lg overflow-hidden"
+        className="relative bg-secondary-container text-on-secondary-container rounded-3xl sm:rounded-[40px] p-5 sm:p-gutter-lg lg:p-gutter-xl shadow-lg overflow-hidden"
       >
         <svg
           aria-hidden="true"
@@ -414,7 +418,7 @@ export function BerandaPemesan() {
       {/* KOKI CTA BAND */}
       <section
         id="profil"
-        className="relative overflow-hidden rounded-[40px] bg-secondary text-on-secondary p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center shadow-lg"
+        className="relative overflow-hidden rounded-3xl sm:rounded-[40px] bg-secondary text-on-secondary p-5 sm:p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center shadow-lg"
       >
         <svg
           aria-hidden="true"
@@ -425,53 +429,57 @@ export function BerandaPemesan() {
           <path d="M100 10C150 0 195 50 190 105C185 160 140 200 90 190C40 180 5 135 15 85C22 45 60 15 100 10Z" />
         </svg>
         <div className="relative lg:col-span-7 flex flex-col gap-gutter-md">
-          <h2 className="font-headline text-headline-lg text-on-secondary">
+          <h2 className="font-headline text-headline-md sm:text-headline-lg text-on-secondary">
             Jago masak? Jadikan upah tambahan.
           </h2>
-          <p className="font-body text-body-lg text-on-secondary/85 max-w-prose">
+          <p className="font-body text-body-md sm:text-body-lg text-on-secondary/85 max-w-prose">
             Mahasiswa Seni Kuliner bisa mengambil request dari teman satu asrama, dapat poin, rating, dan upah tiap pesanan selesai.
           </p>
-          <div className="flex flex-wrap gap-gutter-sm">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-gutter-sm">
             <Link
               href="/daftar-chef"
-              className="px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary font-headline text-label-lg shadow-md hover:brightness-105"
+              className="w-full sm:w-auto text-center px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary font-headline text-label-lg shadow-md hover:brightness-105"
             >
               Daftar jadi koki
             </Link>
             <a
               href="#beranda"
-              className="px-gutter-xl py-3.5 rounded-full border border-white/40 text-on-secondary font-label text-label-md hover:bg-white/10"
+              className="w-full sm:w-auto text-center px-gutter-xl py-3.5 rounded-full border border-white/40 text-on-secondary font-label text-label-md hover:bg-white/10"
             >
               Lihat cara kerjanya
             </a>
           </div>
         </div>
-        <div className="relative lg:col-span-5 grid grid-cols-3 gap-gutter-sm text-center">
+        <div className="relative lg:col-span-5 grid grid-cols-3 gap-2 sm:gap-gutter-sm text-center">
           {kokiCtaStats.map((stat) => (
-            <div key={stat.label} className="rounded-2xl bg-white/10 p-gutter-md">
-              <p className="font-headline text-headline-md tabular-nums">{stat.value}</p>
-              <p className="font-label text-label-sm text-on-secondary/80">{stat.label}</p>
+            <div key={stat.label} className="rounded-2xl bg-white/10 p-2.5 sm:p-gutter-md">
+              <p className="font-headline text-title-md sm:text-headline-md tabular-nums">
+                {stat.value}
+              </p>
+              <p className="font-label text-[11px] sm:text-label-sm text-on-secondary/80 leading-tight mt-0.5">
+                {stat.label}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
       {/* TRUST / AUTH PANEL */}
-      <section className="bg-surface-container-lowest border border-outline rounded-[32px] p-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-center shadow-sm">
+      <section className="bg-surface-container-lowest border border-outline rounded-3xl sm:rounded-[32px] p-5 sm:p-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-center shadow-sm">
         <div className="flex flex-col gap-gutter-sm">
           <h2 className="font-headline text-headline-sm">Makan enak, uang aman</h2>
           <ul className="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
             {trustPoints.map((point) => (
-              <li key={point.text} className="flex items-center gap-gutter-sm">
-                <span className="material-symbols-outlined text-secondary" aria-hidden="true">
+              <li key={point.text} className="flex items-start sm:items-center gap-gutter-sm">
+                <span className="material-symbols-outlined text-secondary shrink-0" aria-hidden="true">
                   {point.icon}
                 </span>
-                {point.text}
+                <span>{point.text}</span>
               </li>
             ))}
           </ul>
         </div>
-        <div className="rounded-[24px] bg-sage-soft p-gutter-lg flex flex-col gap-gutter-sm">
+        <div className="rounded-[24px] bg-sage-soft p-4 sm:p-gutter-lg flex flex-col gap-gutter-sm">
           <p className="font-title text-title-lg">
             {isSignedIn ? "Sudah masuk sebagai Salsa" : "Siap makan malam ini?"}
           </p>
@@ -480,7 +488,7 @@ export function BerandaPemesan() {
               ? "Lihat pesanan aktifmu atau buat request baru kapan saja."
               : "Masuk dengan nomor HP mahasiswa untuk mulai."}
           </p>
-          <div className="flex gap-gutter-sm">
+          <div className="flex flex-col sm:flex-row gap-gutter-sm">
             {isSignedIn ? (
               <>
                 <Link

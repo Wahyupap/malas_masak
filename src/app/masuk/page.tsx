@@ -47,8 +47,8 @@ export default function MasukPage() {
   };
 
   return (
-    <div className="relative z-10 flex-1 flex items-center justify-center px-gutter-md sm:px-gutter-lg py-gutter-xl">
-      <main className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+    <div className="relative z-10 flex-1 flex items-center justify-center px-gutter-md sm:px-gutter-lg py-6 sm:py-gutter-xl">
+      <main className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-gutter-xl items-center">
         <section className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left gap-gutter-md">
           <Link
             href="/"
@@ -106,7 +106,7 @@ export default function MasukPage() {
         </section>
 
         <section className="lg:col-span-6 w-full max-w-md mx-auto">
-          <article className="bg-surface-container-lowest border border-outline rounded-[36px] shadow-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+          <article className="bg-surface-container-lowest border border-outline rounded-3xl sm:rounded-[36px] shadow-xl p-5 sm:p-gutter-xl flex flex-col gap-gutter-md">
             <div className="grid grid-cols-2 gap-1 p-1 rounded-full bg-surface-container-low border border-outline" role="tablist">
               {(["masuk", "daftar"] as const).map((m) => (
                 <button

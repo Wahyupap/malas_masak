@@ -199,20 +199,20 @@ function BuatRequestContent() {
   };
 
   return (
-    <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-gutter-xl pb-gutter-xl">
+    <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-5 sm:pt-gutter-xl pb-gutter-xl">
       <div className="flex items-center justify-between gap-gutter-md flex-wrap">
         <div className="flex items-center gap-gutter-md">
           <Link
             href="/"
             aria-label="Kembali"
-            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low shrink-0"
           >
             <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
               arrow_back
             </span>
           </Link>
           <div>
-            <h1 className="font-headline text-headline-lg">Buat request</h1>
+            <h1 className="font-headline text-headline-md sm:text-headline-lg">Buat request</h1>
             <p className="font-body text-body-md text-on-surface/80">
               Ceritakan masakan yang kamu mau.
             </p>
@@ -221,7 +221,7 @@ function BuatRequestContent() {
       </div>
 
       <form className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start" onSubmit={handleSubmit}>
-        <div className="lg:col-span-7 bg-surface-container-lowest border border-outline rounded-3xl shadow-sm p-gutter-lg flex flex-col gap-gutter-lg">
+        <div className="lg:col-span-7 bg-surface-container-lowest border border-outline rounded-3xl shadow-sm p-4 sm:p-gutter-lg flex flex-col gap-gutter-lg">
           {bahanSource === "sendiri" && (
             <label className="flex flex-col gap-gutter-xs">
               <span className="font-label text-label-md">Mau dimasakin apa?</span>
@@ -272,12 +272,12 @@ function BuatRequestContent() {
             </div>
 
             {requestKind === "chef" && (
-              <div className="flex bg-sage-soft/60 border border-outline rounded-3xl p-gutter-md flex-col gap-gutter-sm">
-                <div className="flex justify-between">
+              <div className="flex bg-sage-soft/60 border border-outline rounded-3xl p-3.5 sm:p-gutter-md flex-col gap-gutter-sm">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className="font-label text-label-sm">Pilih chef aktif (geser ke samping)</span>
                   <span className="font-body text-body-sm text-on-surface-variant">9 aktif</span>
                 </div>
-                <div className="grid grid-flow-col grid-rows-3 auto-cols-[240px] gap-gutter-sm overflow-x-auto pb-2">
+                <div className="grid grid-flow-col grid-rows-3 auto-cols-[210px] sm:auto-cols-[240px] gap-gutter-sm overflow-x-auto pb-2">
                   {pickerChefs.map((c) => {
                     const active = selectedChef === c.name;
                     return (
@@ -359,23 +359,23 @@ function BuatRequestContent() {
               </button>
             </div>
             {whenMode === "jadwalkan" && (
-              <div className="flex bg-surface-container-low border border-outline rounded-3xl p-gutter-md flex-col sm:flex-row gap-gutter-sm">
-                <label className="flex-1 flex flex-col gap-gutter-xs">
+              <div className="flex bg-surface-container-low border border-outline rounded-3xl p-3.5 sm:p-gutter-md flex-col sm:flex-row gap-gutter-sm">
+                <label className="flex-1 min-w-0 flex flex-col gap-gutter-xs">
                   <span className="font-label text-label-sm text-on-surface-variant">Pilih tanggal terima</span>
                   <input
                     type="date"
                     value={jadwalDate}
                     onChange={(e) => setJadwalDate(e.target.value)}
-                    className="w-full px-gutter-md py-2.5 rounded-full bg-surface-container-lowest border border-outline font-body text-body-md focus:border-secondary focus:outline-none"
+                    className="w-full min-w-0 appearance-none px-gutter-md py-2.5 rounded-full bg-surface-container-lowest border border-outline font-body text-body-md focus:border-secondary focus:outline-none"
                   />
                 </label>
-                <label className="flex-1 flex flex-col gap-gutter-xs">
+                <label className="flex-1 min-w-0 flex flex-col gap-gutter-xs">
                   <span className="font-label text-label-sm text-on-surface-variant">Pilih jam terima</span>
                   <input
                     type="time"
                     value={jadwalTime}
                     onChange={(e) => setJadwalTime(e.target.value)}
-                    className="w-full px-gutter-md py-2.5 rounded-full bg-surface-container-lowest border border-outline font-body text-body-md focus:border-secondary focus:outline-none"
+                    className="w-full min-w-0 appearance-none px-gutter-md py-2.5 rounded-full bg-surface-container-lowest border border-outline font-body text-body-md focus:border-secondary focus:outline-none"
                   />
                 </label>
               </div>
@@ -415,8 +415,8 @@ function BuatRequestContent() {
             </div>
 
             {bahanSource === "menu" ? (
-              <div className="flex bg-sage-soft/60 border border-outline rounded-3xl p-gutter-md flex-col gap-gutter-sm">
-                <div className="flex items-center justify-between gap-gutter-sm">
+              <div className="flex bg-sage-soft/60 border border-outline rounded-3xl p-3.5 sm:p-gutter-md flex-col gap-gutter-sm">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className="font-label text-label-sm">
                     Menu tersedia dari <strong>{selectedChef}</strong>
                   </span>
@@ -424,7 +424,7 @@ function BuatRequestContent() {
                     6 menu · scroll ke bawah
                   </span>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm max-h-[540px] overflow-y-auto pr-1.5 menu-scroll">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm max-h-[420px] sm:max-h-[540px] overflow-y-auto pr-1.5 menu-scroll">
                   {chefMenus.map((item) => {
                     const q = menuQuantities[item.id] || 0;
                     return (
@@ -600,7 +600,7 @@ function BuatRequestContent() {
         </div>
 
         {/* STICKY RINGKASAN BIAYA */}
-        <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-secondary-container text-on-secondary-container rounded-3xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+        <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-secondary-container text-on-secondary-container rounded-3xl p-4 sm:p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
           <h2 className="font-headline text-headline-sm">Ringkasan biaya</h2>
           <label className="flex flex-col gap-gutter-xs">
             <span className="flex items-center justify-between gap-2">

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/components/AppContext";
@@ -15,6 +15,12 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   title: "malas masak — Komunitas Masak Mahasiswa Dorm PIB",
@@ -44,7 +50,7 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
         />
       </head>
-      <body className="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+      <body className="bg-surface text-on-surface font-body antialiased overflow-x-clip">
         <AppProvider>
           <AppShell>{children}</AppShell>
         </AppProvider>

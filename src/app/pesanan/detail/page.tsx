@@ -61,20 +61,20 @@ function DetailPesananContent() {
 
   if (roleMode === "koki") {
     return (
-      <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-gutter-xl pb-gutter-xl">
+      <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-5 sm:pt-gutter-xl pb-gutter-xl">
         <div className="flex items-center justify-between gap-gutter-md flex-wrap">
-          <div className="flex items-center gap-gutter-md">
+          <div className="flex items-center gap-gutter-md min-w-0">
             <Link
               href="/"
               aria-label="Kembali"
-              className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low shrink-0"
             >
               <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
                 arrow_back
               </span>
             </Link>
-            <div>
-              <h1 className="font-headline text-headline-lg">
+            <div className="min-w-0">
+              <h1 className="font-headline text-headline-md sm:text-headline-lg">
                 Detail Orderan {activeOrder.orderCode}
               </h1>
               <p className="font-body text-body-md text-on-surface-variant">
@@ -83,11 +83,11 @@ function DetailPesananContent() {
             </div>
           </div>
 
-          <div className="inline-flex p-1 rounded-full bg-surface-container-low border border-outline">
+          <div className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex p-1 rounded-full bg-surface-container-low border border-outline">
             <button
               type="button"
               onClick={() => setKokiTab("publik")}
-              className={`px-4 py-2 rounded-full font-label text-label-sm cursor-pointer ${
+              className={`px-3 sm:px-4 py-2 rounded-full font-label text-xs sm:text-label-sm cursor-pointer truncate ${
                 kokiTab === "publik"
                   ? "bg-koki-espresso text-surface-container-lowest"
                   : "text-on-surface-variant"
@@ -98,7 +98,7 @@ function DetailPesananContent() {
             <button
               type="button"
               onClick={() => setKokiTab("direct")}
-              className={`px-4 py-2 rounded-full font-label text-label-sm cursor-pointer ${
+              className={`px-3 sm:px-4 py-2 rounded-full font-label text-xs sm:text-label-sm cursor-pointer truncate ${
                 kokiTab === "direct"
                   ? "bg-koki-espresso text-surface-container-lowest"
                   : "text-on-surface-variant"
@@ -128,14 +128,14 @@ function DetailPesananContent() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
           <div className="lg:col-span-7 flex flex-col gap-gutter-md">
-            <article className="bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <article className="bg-surface-container-lowest border border-outline rounded-3xl p-4 sm:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
               <div className="flex items-start gap-gutter-md">
-                <div className="w-16 h-16 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-[34px]" aria-hidden="true">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-[30px] sm:text-[34px]" aria-hidden="true">
                     {activeOrder.icon}
                   </span>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="px-2.5 py-0.5 rounded-full bg-surface-container-low font-label text-label-sm">
                       {activeOrder.category}
@@ -190,12 +190,12 @@ function DetailPesananContent() {
               </div>
             </article>
 
-            <article className="bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md">
-              <div className="flex items-center gap-gutter-md">
-                <div className="w-12 h-12 rounded-full bg-sage-soft text-secondary font-headline text-title-lg flex items-center justify-center">
+            <article className="bg-surface-container-lowest border border-outline rounded-3xl p-4 sm:p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md flex-wrap">
+              <div className="flex items-center gap-gutter-md min-w-0">
+                <div className="w-12 h-12 rounded-full bg-sage-soft text-secondary font-headline text-title-lg flex items-center justify-center shrink-0">
                   {activeOrder.customerInitials}
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="font-title text-title-md">{activeOrder.customerName}</p>
                   <p className="font-body text-body-sm text-on-surface-variant">
                     {activeOrder.deliverTo} · 0 Flag
@@ -208,14 +208,14 @@ function DetailPesananContent() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-gutter-md py-2 rounded-full bg-secondary text-on-secondary font-label text-label-sm"
+                className="px-gutter-md py-2 rounded-full bg-secondary text-on-secondary font-label text-label-sm whitespace-nowrap"
               >
                 Chat WA
               </a>
             </article>
           </div>
 
-          <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-koki-espresso text-surface-container-lowest rounded-3xl p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+          <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-koki-espresso text-surface-container-lowest rounded-3xl p-4 sm:p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
             <h2 className="font-headline text-headline-sm">Estimasi pendapatan</h2>
             <div className="bg-white/10 rounded-2xl p-gutter-md flex flex-col gap-2">
               {activeOrder.menuSubtotal > 0 && (
@@ -260,20 +260,20 @@ function DetailPesananContent() {
 
   // PEMESAN ORDER DETAIL
   return (
-    <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-gutter-xl pb-gutter-xl">
+    <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg pt-5 sm:pt-gutter-xl pb-gutter-xl">
       <div className="flex items-center justify-between gap-gutter-md flex-wrap">
-        <div className="flex items-center gap-gutter-md">
+        <div className="flex items-center gap-gutter-md min-w-0">
           <Link
             href="/pesanan"
             aria-label="Kembali"
-            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline hover:bg-surface-container-low shrink-0"
           >
             <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
               arrow_back
             </span>
           </Link>
-          <div>
-            <h1 className="font-headline text-headline-lg">
+          <div className="min-w-0">
+            <h1 className="font-headline text-headline-md sm:text-headline-lg">
               Detail Pesanan {activeOrder.orderCode}
             </h1>
             <p className="font-body text-body-md text-on-surface-variant">
@@ -281,11 +281,11 @@ function DetailPesananContent() {
             </p>
           </div>
         </div>
-        <div className="inline-flex p-1 rounded-full bg-surface-container-low border border-outline">
+        <div className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex p-1 rounded-full bg-surface-container-low border border-outline">
           <button
             type="button"
             onClick={() => setPemesanTab("publik")}
-            className={`px-4 py-2 rounded-full font-label text-label-sm cursor-pointer ${
+            className={`px-3 sm:px-4 py-2 rounded-full font-label text-xs sm:text-label-sm cursor-pointer truncate ${
               pemesanTab === "publik"
                 ? "bg-secondary text-on-secondary"
                 : "text-on-surface-variant"
@@ -296,7 +296,7 @@ function DetailPesananContent() {
           <button
             type="button"
             onClick={() => setPemesanTab("tertentu")}
-            className={`px-4 py-2 rounded-full font-label text-label-sm cursor-pointer ${
+            className={`px-3 sm:px-4 py-2 rounded-full font-label text-xs sm:text-label-sm cursor-pointer truncate ${
               pemesanTab === "tertentu"
                 ? "bg-secondary text-on-secondary"
                 : "text-on-surface-variant"
@@ -333,11 +333,11 @@ function DetailPesananContent() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
         <div className="lg:col-span-7 flex flex-col gap-gutter-md">
-          <article className="bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <article className="bg-surface-container-lowest border border-outline rounded-3xl p-4 sm:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
             <div className="flex items-start justify-between gap-gutter-sm">
-              <div>
+              <div className="min-w-0">
                 <span
-                  className={`px-3 py-1 rounded-full font-label text-label-sm ${
+                  className={`inline-block px-3 py-1 rounded-full font-label text-label-sm ${
                     isCancelled
                       ? "bg-error-container text-error"
                       : isCooking || isReady || isCompleted
@@ -347,13 +347,15 @@ function DetailPesananContent() {
                 >
                   {statusBadgeText}
                 </span>
-                <h2 className="font-headline text-headline-md mt-2">{activeOrder.title}</h2>
+                <h2 className="font-headline text-headline-sm sm:text-headline-md mt-2">
+                  {activeOrder.title}
+                </h2>
                 <p className="font-body text-body-md text-on-surface-variant mt-1">
                   {activeOrder.deliverTo} · {activeOrder.timeLabel} · {activeOrder.bahanMode}
                 </p>
               </div>
-              <span className="w-14 h-14 rounded-2xl bg-primary-container text-primary flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[30px]" aria-hidden="true">
+              <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-[26px] sm:text-[30px]" aria-hidden="true">
                   {activeOrder.icon}
                 </span>
               </span>
@@ -368,7 +370,7 @@ function DetailPesananContent() {
             </p>
           </article>
 
-          <section className="bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg shadow-sm">
+          <section className="bg-surface-container-lowest border border-outline rounded-3xl p-4 sm:p-gutter-lg shadow-sm">
             <h3 className="font-title text-title-md mb-gutter-md">Progres request</h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm text-center">
               {[
@@ -407,7 +409,7 @@ function DetailPesananContent() {
           </section>
 
           {pemesanTab === "publik" && !activeOrder.approvedChef ? (
-            <section className="bg-sage-soft border border-secondary/30 rounded-3xl p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <section className="bg-sage-soft border border-secondary/30 rounded-3xl p-4 sm:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
               <div>
                 <h3 className="font-title text-title-lg text-on-secondary-container">
                   {activeOrder.applicantsCount} koki sudah melamar untuk masak!
@@ -419,21 +421,21 @@ function DetailPesananContent() {
               <Link
                 href={`/pesanan/approve-chef?code=${encodeURIComponent(activeOrder.orderCode)}`}
                 onClick={() => setSelectedOrderCode(activeOrder.orderCode)}
-                className="px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-headline text-label-md shadow-sm whitespace-nowrap"
+                className="w-full sm:w-auto text-center px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-headline text-label-md shadow-sm whitespace-nowrap"
               >
                 Pilih & Approve Chef
               </Link>
             </section>
           ) : (
-            <section className="bg-surface-container-lowest border border-outline rounded-3xl p-gutter-lg flex items-center justify-between gap-gutter-md">
-              <div className="flex items-center gap-gutter-sm">
+            <section className="bg-surface-container-lowest border border-outline rounded-3xl p-4 sm:p-gutter-lg flex items-center justify-between gap-gutter-md flex-wrap">
+              <div className="flex items-center gap-gutter-sm min-w-0">
                 <SafeImg
                   src={imgDanielAlt}
                   alt={`Foto ${displayChef}`}
                   fallbackText={displayChef.slice(0, 2).toUpperCase()}
-                  className="w-12 h-12 rounded-full object-cover border border-secondary"
+                  className="w-12 h-12 rounded-full object-cover border border-secondary shrink-0"
                 />
-                <div>
+                <div className="min-w-0">
                   <p className="font-title text-title-md">Chef {displayChef}</p>
                   <p className="font-body text-body-sm text-on-surface-variant">
                     {activeOrder.approvedChef
@@ -446,7 +448,7 @@ function DetailPesananContent() {
                 href="https://wa.me/6281234567801"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-gutter-md py-2.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm"
+                className="px-gutter-md py-2.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm whitespace-nowrap"
               >
                 Chat WA
               </a>
@@ -454,7 +456,7 @@ function DetailPesananContent() {
           )}
         </div>
 
-        <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-secondary-container text-on-secondary-container rounded-3xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+        <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-secondary-container text-on-secondary-container rounded-3xl p-4 sm:p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
           <h2 className="font-headline text-headline-sm">Ringkasan biaya</h2>
           <div className="bg-white/30 rounded-2xl p-gutter-md flex flex-col gap-1.5 font-body text-body-md">
             {activeOrder.menuSubtotal > 0 && (
