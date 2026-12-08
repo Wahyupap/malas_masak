@@ -221,15 +221,25 @@ function DetailPesananContent() {
               {activeOrder.menuSubtotal > 0 && (
                 <div className="flex justify-between font-body text-body-md">
                   <span>Menu chef ({activeOrder.menuCount || 1} porsi)</span>
-                  <span className="tabular-nums">{formatRp(activeOrder.menuSubtotal)}</span>
+                  <span
+                    className={
+                      activeOrder.wage === 0
+                        ? "font-headline text-headline-sm text-primary tabular-nums"
+                        : "tabular-nums"
+                    }
+                  >
+                    {formatRp(activeOrder.menuSubtotal)}
+                  </span>
                 </div>
               )}
-              <div className="flex justify-between font-body text-body-md">
-                <span>Upah koki bersih</span>
-                <span className="font-headline text-headline-sm text-primary tabular-nums">
-                  {formatRp(activeOrder.wage)}
-                </span>
-              </div>
+              {(activeOrder.wage > 0 || activeOrder.menuSubtotal === 0) && (
+                <div className="flex justify-between font-body text-body-md">
+                  <span>Upah koki bersih</span>
+                  <span className="font-headline text-headline-sm text-primary tabular-nums">
+                    {formatRp(activeOrder.wage)}
+                  </span>
+                </div>
+              )}
               <div className="flex justify-between font-body text-body-sm text-primary-container/80">
                 <span>Bonus poin</span>
                 <span>+15 Poin Koki</span>
@@ -465,10 +475,12 @@ function DetailPesananContent() {
                 <span className="tabular-nums">{formatRp(activeOrder.menuSubtotal)}</span>
               </div>
             )}
-            <div className="flex justify-between">
-              <span>Upah koki</span>
-              <span className="tabular-nums">{formatRp(activeOrder.wage)}</span>
-            </div>
+            {(activeOrder.wage > 0 || activeOrder.menuSubtotal === 0) && (
+              <div className="flex justify-between">
+                <span>Upah koki</span>
+                <span className="tabular-nums">{formatRp(activeOrder.wage)}</span>
+              </div>
+            )}
             <div className="flex justify-between">
               <span>Pajak unggah request</span>
               <span className="tabular-nums">{formatRp(activeOrder.taxFee)}</span>

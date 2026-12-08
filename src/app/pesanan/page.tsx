@@ -268,10 +268,12 @@ export default function PesananPage() {
                   <span className="tabular-nums">{formatRp(activeKokiOrder.menuSubtotal)}</span>
                 </div>
               )}
-              <div className="flex justify-between">
-                <span>Upah masak</span>
-                <span className="tabular-nums">{formatRp(activeKokiOrder.wage)}</span>
-              </div>
+              {(activeKokiOrder.wage > 0 || activeKokiOrder.menuSubtotal === 0) && (
+                <div className="flex justify-between">
+                  <span>Upah masak</span>
+                  <span className="tabular-nums">{formatRp(activeKokiOrder.wage)}</span>
+                </div>
+              )}
               <div className="flex justify-between">
                 <span>Bonus poin koki</span>
                 <span className="tabular-nums text-primary-container">+15 Poin</span>
@@ -476,10 +478,12 @@ export default function PesananPage() {
         <aside className="lg:col-span-5 bg-surface-container-lowest border border-outline rounded-3xl p-4 sm:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
           <h2 className="font-headline text-headline-sm">Ringkasan & nota belanja</h2>
           <div className="rounded-2xl bg-surface-container-low p-gutter-md flex flex-col gap-2 font-body text-body-md">
-            <div className="flex justify-between gap-2">
-              <span>Upah koki</span>
-              <span className="tabular-nums">{formatRp(activePemesanOrder.wage)}</span>
-            </div>
+            {(activePemesanOrder.wage > 0 || activePemesanOrder.menuSubtotal === 0) && (
+              <div className="flex justify-between gap-2">
+                <span>Upah koki</span>
+                <span className="tabular-nums">{formatRp(activePemesanOrder.wage)}</span>
+              </div>
+            )}
             {activePemesanOrder.menuSubtotal > 0 && (
               <div className="flex justify-between gap-2">
                 <span>Menu / nota bahan</span>

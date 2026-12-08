@@ -60,7 +60,10 @@ export function BerandaKoki() {
   );
 
   const priorityOrder = useMemo(
-    () => [...orderanTersedia].sort((a, b) => b.wage - a.wage)[0],
+    () =>
+      [...orderanTersedia].sort(
+        (a, b) => b.wage + b.menuSubtotal - (a.wage + a.menuSubtotal)
+      )[0],
     [orderanTersedia]
   );
 
@@ -193,7 +196,13 @@ export function BerandaKoki() {
                 Orderan prioritas
               </span>
               <span className="font-label text-label-sm text-primary-container tabular-nums">
-                {priorityOrder ? `Upah tertinggi · ${priorityOrder.timeLabel}` : "Semua diambil"}
+                {priorityOrder
+                  ? `${
+                      priorityOrder.wage === 0 && priorityOrder.menuSubtotal > 0
+                        ? "Menu chef"
+                        : "Upah tertinggi"
+                    } · ${priorityOrder.timeLabel}`
+                  : "Semua diambil"}
               </span>
             </div>
             {priorityOrder ? (
@@ -216,10 +225,12 @@ export function BerandaKoki() {
                 <div className="bg-white/10 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
                   <div>
                     <p className="font-label text-label-sm text-primary-container/80">
-                      Upah koki bersih
+                      {priorityOrder.wage === 0 && priorityOrder.menuSubtotal > 0
+                        ? "Harga menu chef"
+                        : "Upah koki bersih"}
                     </p>
                     <p className="font-headline text-headline-md text-surface-container-lowest tabular-nums">
-                      {formatRp(priorityOrder.wage)}
+                      {formatRp(priorityOrder.wage + priorityOrder.menuSubtotal)}
                     </p>
                   </div>
                   <Link
@@ -325,8 +336,12 @@ export function BerandaKoki() {
                 </div>
                 <div className="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
                   <div>
-                    <p className="font-label text-label-sm text-on-surface-variant">Upah koki</p>
-                    <p className="font-title text-title-md tabular-nums">{formatRp(order.wage)}</p>
+                    <p className="font-label text-label-sm text-on-surface-variant">
+                      {order.wage === 0 && order.menuSubtotal > 0 ? "Harga menu" : "Upah koki"}
+                    </p>
+                    <p className="font-title text-title-md tabular-nums">
+                      {formatRp(order.wage + order.menuSubtotal)}
+                    </p>
                   </div>
                   <div className="flex items-center gap-gutter-xs">
                     <Link
@@ -411,7 +426,7 @@ export function BerandaKoki() {
                       </p>
                     </div>
                     <span className="font-title text-title-md text-koki-terracotta tabular-nums whitespace-nowrap shrink-0">
-                      {formatRp(item.wage)}
+                      {formatRp(item.wage + item.menuSubtotal)}
                     </span>
                   </div>
                   <div className="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant">

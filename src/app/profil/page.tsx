@@ -282,7 +282,7 @@ export default function ProfilPage() {
                         {ord.orderCode} · {ord.title}
                       </p>
                       <p className="font-body text-body-sm text-primary-container/80">
-                        {ord.customerName} · {ord.deliverTo} · {formatRp(ord.wage)}
+                        {ord.customerName} · {ord.deliverTo} · {formatRp(ord.menuSubtotal + ord.wage)}
                       </p>
                     </Link>
                   ))

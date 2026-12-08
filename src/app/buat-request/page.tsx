@@ -20,6 +20,7 @@ function BuatRequestContent() {
       rating: 4.9,
       specialty: "Nasi & tumisan",
       avatar: "/images/chef-daniel.jpg",
+      cookFee: 16000,
     },
     {
       name: "Gwen",
@@ -27,6 +28,7 @@ function BuatRequestContent() {
       rating: 5.0,
       specialty: "Mie & sup",
       avatar: "/images/chef-gwen.jpg",
+      cookFee: 17000,
     },
     {
       name: "Pedorin",
@@ -34,13 +36,14 @@ function BuatRequestContent() {
       rating: 4.8,
       specialty: "Menu sehat",
       avatar: "/images/chef-pedorin.jpg",
+      cookFee: 15000,
     },
-    { name: "Salsa", initials: "SA", rating: 4.9, specialty: "Camilan manis", avatar: "" },
-    { name: "Raka", initials: "RK", rating: 4.8, specialty: "Lauk rumahan", avatar: "" },
-    { name: "Nabila", initials: "NB", rating: 4.9, specialty: "Pasta & grill", avatar: "" },
-    { name: "Alya", initials: "AL", rating: 4.9, specialty: "Dessert & roti", avatar: "" },
-    { name: "Bima", initials: "BM", rating: 4.8, specialty: "Rice bowl", avatar: "" },
-    { name: "Citra", initials: "CT", rating: 5.0, specialty: "Sayur & sup", avatar: "" },
+    { name: "Salsa", initials: "SA", rating: 4.9, specialty: "Camilan manis", avatar: "", cookFee: 15000 },
+    { name: "Raka", initials: "RK", rating: 4.8, specialty: "Lauk rumahan", avatar: "", cookFee: 16000 },
+    { name: "Nabila", initials: "NB", rating: 4.9, specialty: "Pasta & grill", avatar: "", cookFee: 18000 },
+    { name: "Alya", initials: "AL", rating: 4.9, specialty: "Dessert & roti", avatar: "", cookFee: 16000 },
+    { name: "Bima", initials: "BM", rating: 4.8, specialty: "Rice bowl", avatar: "", cookFee: 17000 },
+    { name: "Citra", initials: "CT", rating: 5.0, specialty: "Sayur & sup", avatar: "", cookFee: 15000 },
   ];
 
   const chefMenus = [
@@ -98,12 +101,13 @@ function BuatRequestContent() {
   const [sendiriList, setSendiriList] = useState("2 telur, nasi putih, bawang merah, kecap");
   const [refFileName, setRefFileName] = useState("Pilih foto referensi masakan");
   const [refPreview, setRefPreview] = useState<string>("");
-  const [tipOrWage, setTipOrWage] = useState<number>(0);
+  const [publicWageInput, setPublicWageInput] = useState<string>("15000");
 
   useEffect(() => {
     if (chefFromQuery) {
       setRequestKind("chef");
       setSelectedChef(chefFromQuery);
+      setBahanSource("menu");
     }
   }, [chefFromQuery]);
 
@@ -111,17 +115,16 @@ function BuatRequestContent() {
     setRequestKind(kind);
     if (kind === "publik") {
       setBahanSource("sendiri");
-      if (tipOrWage === 0) setTipOrWage(15000);
+      if ((Number(publicWageInput) || 0) < 15000) {
+        setPublicWageInput("15000");
+      }
     } else {
       setBahanSource("menu");
-      if (tipOrWage === 15000) setTipOrWage(0);
     }
   };
 
   const handleSwitchBahan = (mode: "menu" | "sendiri") => {
     setBahanSource(mode);
-    if (mode === "menu" && tipOrWage === 15000) setTipOrWage(0);
-    if (mode === "sendiri" && tipOrWage === 0) setTipOrWage(15000);
   };
 
   const setQty = (id: string, next: number) => {
@@ -143,12 +146,35 @@ function BuatRequestContent() {
     return { menuSubtotal: total, menuCount: count, firstMenuName: first };
   }, [menuQuantities]);
 
+  const MIN_PUBLIC_WAGE = 15000;
+  const parsedPublicWage = Math.max(0, Math.floor(Number(publicWageInput) || 0));
+  const isPublicWageInvalid = requestKind === "publik" && parsedPublicWage < MIN_PUBLIC_WAGE;
+
+  const activeChefObj = pickerChefs.find((c) => c.name === selectedChef) || pickerChefs[0];
+  const privateMenuSubtotal =
+    requestKind === "chef"
+      ? bahanSource === "menu"
+        ? menuSubtotal
+        : activeChefObj.cookFee
+      : 0;
+
+  const effectiveWage = requestKind === "publik" ? parsedPublicWage : 0;
   const taxFee = 500;
-  const grandTotal =
-    Math.max(0, tipOrWage) + (bahanSource === "menu" ? menuSubtotal : 0) + taxFee;
+  const grandTotal = effectiveWage + privateMenuSubtotal + taxFee;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (requestKind === "publik" && parsedPublicWage < MIN_PUBLIC_WAGE) {
+      showToast("Minimal upah koki untuk request publik adalah Rp 15.000.");
+      return;
+    }
+
+    if (requestKind === "chef" && bahanSource === "menu" && menuCount === 0) {
+      showToast(`Pilih minimal 1 menu dari Chef ${selectedChef} terlebih dahulu.`);
+      return;
+    }
+
     const dishTitle =
       bahanSource === "menu"
         ? firstMenuName || "Nasi Goreng Kampung"
@@ -185,9 +211,9 @@ function BuatRequestContent() {
             : "Foto bahan terlampir"
           : undefined,
       notes: notesText,
-      menuSubtotal: bahanSource === "menu" ? menuSubtotal : 0,
-      menuCount: bahanSource === "menu" ? menuCount : 0,
-      wage: Math.max(0, tipOrWage),
+      menuSubtotal: privateMenuSubtotal,
+      menuCount: requestKind === "chef" ? (bahanSource === "menu" ? menuCount : 1) : 0,
+      wage: effectiveWage,
       taxFee,
       total: grandTotal,
     });
@@ -602,53 +628,71 @@ function BuatRequestContent() {
         {/* STICKY RINGKASAN BIAYA */}
         <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-secondary-container text-on-secondary-container rounded-3xl p-4 sm:p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
           <h2 className="font-headline text-headline-sm">Ringkasan biaya</h2>
-          <label className="flex flex-col gap-gutter-xs">
-            <span className="flex items-center justify-between gap-2">
-              <span className="font-label text-label-md">Upah untuk koki</span>
-              {bahanSource === "menu" && (
+
+          {requestKind === "publik" ? (
+            <label className="flex flex-col gap-gutter-xs">
+              <span className="flex items-center justify-between gap-2">
+                <span className="font-label text-label-md">Upah untuk koki</span>
                 <span className="px-2 py-0.5 rounded-full bg-white/40 font-label text-label-sm">
-                  Opsional
+                  Min. Rp 15.000
+                </span>
+              </span>
+              <div className="relative flex items-center">
+                <span className="absolute left-gutter-md font-label text-label-md text-on-surface-variant">
+                  Rp
+                </span>
+                <input
+                  type="number"
+                  min={MIN_PUBLIC_WAGE}
+                  step={1000}
+                  required
+                  value={publicWageInput}
+                  onChange={(e) => setPublicWageInput(e.target.value)}
+                  placeholder="15000"
+                  inputMode="numeric"
+                  className={`w-full pl-11 pr-gutter-md py-3 rounded-full bg-surface-container-lowest text-on-surface border font-body text-body-md tabular-nums focus:outline-none ${
+                    isPublicWageInvalid ? "border-error ring-2 ring-error/25" : "border-outline"
+                  }`}
+                />
+              </div>
+              {isPublicWageInvalid ? (
+                <span className="font-label text-label-sm text-error">
+                  Minimal upah koki untuk request publik adalah Rp 15.000.
+                </span>
+              ) : (
+                <span className="font-body text-body-sm text-on-secondary-container/80">
+                  Upah minimal Rp 15.000 agar koki asrama tertarik mengambil request publikmu.
                 </span>
               )}
-            </span>
-            <div className="relative flex items-center">
-              <span className="absolute left-gutter-md font-label text-label-md text-on-surface-variant">
-                Rp
-              </span>
-              <input
-                type="number"
-                min={0}
-                value={tipOrWage}
-                onChange={(e) => setTipOrWage(Math.max(0, Number(e.target.value) || 0))}
-                placeholder="0 (opsional)"
-                inputMode="numeric"
-                className="w-full pl-11 pr-gutter-md py-3 rounded-full bg-surface-container-lowest text-on-surface border border-outline font-body text-body-md tabular-nums focus:outline-none"
-              />
+            </label>
+          ) : (
+            <div className="rounded-2xl bg-white/25 p-3 font-body text-body-sm text-on-secondary-container">
+              Harga otomatis dihitung dari daftar menu yang disediakan oleh{" "}
+              <strong>Chef {selectedChef}</strong>.
             </div>
-            {bahanSource === "menu" && (
-              <span className="font-body text-body-sm text-on-secondary-container/80">
-                Harga menu sudah termasuk jasa masak; isi jika ingin memberi tip tambahan.
-              </span>
-            )}
-          </label>
+          )}
+
           <div className="bg-white/30 rounded-2xl p-gutter-md flex flex-col gap-1.5 font-body text-body-md">
-            {bahanSource === "menu" && (
-              <div className="flex justify-between">
-                <span>Menu chef ({menuCount} porsi)</span>
-                <span className="tabular-nums">{formatRp(menuSubtotal)}</span>
+            {requestKind === "chef" ? (
+              <div className="flex justify-between gap-2">
+                <span>
+                  {bahanSource === "menu"
+                    ? `Menu Chef ${selectedChef} (${menuCount} porsi)`
+                    : `Tarif masak Chef ${selectedChef}`}
+                </span>
+                <span className="tabular-nums">{formatRp(privateMenuSubtotal)}</span>
+              </div>
+            ) : (
+              <div className="flex justify-between gap-2">
+                <span>Upah koki</span>
+                <span className="tabular-nums">{formatRp(effectiveWage)}</span>
               </div>
             )}
-            <div className="flex justify-between">
-              <span>
-                Upah koki {bahanSource === "menu" && <span className="text-body-sm">(opsional)</span>}
-              </span>
-              <span className="tabular-nums">{formatRp(tipOrWage)}</span>
-            </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-2">
               <span>Pajak unggah request</span>
               <span className="tabular-nums">{formatRp(taxFee)}</span>
             </div>
-            <div className="flex justify-between pt-1.5 border-t border-secondary/30 font-title text-title-md">
+            <div className="flex justify-between gap-2 pt-1.5 border-t border-secondary/30 font-title text-title-md">
               <span>Total</span>
               <span className="tabular-nums">{formatRp(grandTotal)}</span>
             </div>

@@ -77,7 +77,7 @@ function KonfirmasiContent() {
                 <span className="material-symbols-outlined text-secondary text-[18px]" aria-hidden="true">
                   check_circle
                 </span>
-                Dana sebesar {formatRp(request.wage)} sudah terkunci di escrow
+                Dana sebesar {formatRp(request.menuSubtotal + request.wage)} sudah terkunci di escrow
               </li>
               <li className="flex items-center gap-2">
                 <span className="material-symbols-outlined text-secondary text-[18px]" aria-hidden="true">
